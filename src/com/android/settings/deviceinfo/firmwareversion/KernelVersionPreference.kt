@@ -17,6 +17,7 @@
 package com.android.settings.deviceinfo.firmwareversion
 
 import android.content.Context
+import android.util.Log
 import androidx.preference.Preference
 import com.android.settings.R
 import com.android.settingslib.DeviceInfoUtils
@@ -26,6 +27,7 @@ import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.PreferenceSummaryProvider
 import com.android.settingslib.metadata.SensitivityLevel
 import com.android.settingslib.preference.PreferenceBinding
+import java.io.File
 
 // LINT.IfChange
 class KernelVersionPreference : PersistentPreference<String>, PreferenceMetadata, PreferenceSummaryProvider, PreferenceBinding {
@@ -50,9 +52,29 @@ class KernelVersionPreference : PersistentPreference<String>, PreferenceMetadata
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
-        preference.isSelectable = false
+        preference.isSelectable = true
         preference.isCopyingEnabled = true
+        var fullKernelVersion = false
+        preference.setOnPreferenceClickListener { pref ->
+            fullKernelVersion = !fullKernelVersion
+            pref.summary = if (fullKernelVersion) {
+                readFullKernelVersion(pref.context)
+            } else {
+                DeviceInfoUtils.getFormattedKernelVersion(pref.context)
+            }
+            true
+        }
     }
+
+    private fun readFullKernelVersion(context: Context): CharSequence =
+        try {
+            File("/proc/version").bufferedReader().use { it.readLine() }
+                ?.takeIf { it.isNotBlank() }
+                ?: DeviceInfoUtils.getFormattedKernelVersion(context)
+        } catch (e: Exception) {
+            Log.e("KernelVersionPref", "Failed to read /proc/version", e)
+            DeviceInfoUtils.getFormattedKernelVersion(context)
+        }
 
     override val sensitivityLevel
         get() = SensitivityLevel.NO_SENSITIVITY

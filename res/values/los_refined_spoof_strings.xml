@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="play_integrity_fix_title">Play Integrity Fix</string>
+    <string name="play_integrity_fix_summary">Spoof device attestation to pass Play Integrity checks</string>
+    <string name="pif_no_config">No configuration loaded</string>
+    <string name="pif_active_config">Active configuration</string>
+    <string name="pif_fetch_pixel_beta">Fetch Pixel Canary fingerprint</string>
+    <string name="pif_fetched_model">Fetched fingerprint for %1$s</string>
+<string name="pif_select_device">Select device</string>
+    <string name="pif_no_devices_found">No devices found</string>
+    <string name="pif_imported_as">Imported as %1$s</string>
+    <string name="pif_invalid_fingerprint">Invalid fingerprint format</string>
+    <string name="pif_delete_title">Delete %1$s?</string>
+    <string name="pif_delete_message">This configuration file will be permanently removed.</string>
+    <string name="pif_deleted">Deleted %1$s</string>
+    <string name="pif_failed">Failed: %1$s</string>
+<string name="spoof_choice_select">Select</string>
+<string name="pif_active_model">Active: %1$s</string>
+<string name="pif_patch_age">Patch %1$s \u00b7 %2$dd old</string>
+<string name="pif_footer_body">A Canary fingerprint is fetched and refreshed automatically every 21 days. Canary configs expire roughly 6 weeks from their release date — the expiry is shown in the active config summary.\n\nFor manual setup:\n1. Tap "Fetch Pixel Canary fingerprint" and select a device.\n2. If no devices are found, import a working PIF config from a trusted source. Config files are not provided.\n3. Recheck your Play Integrity status.\n\nAlways delete the active configuration before importing a new one. Loading an expired PIF config will cause TrickyStore strong integrity to fail even with a valid keybox.\n\nAdvanced spoofing:\n• Play Store fingerprint spoof — leave disabled unless advised otherwise. Spoofing FINGERPRINT to Play Store is rarely needed and may cause issues.\n• Spoof SDK to DroidGuard — forces the legacy pre-Android 13 attestation path. Only enable this if basic integrity is failing and your config targets an older SDK.</string>
+    <string name="tricky_store_title">TrickyStore</string>
+    <string name="tricky_store_summary">Bypass hardware attestation checks using a custom keybox</string>
+<string name="ts_no_keybox">No keybox loaded</string>
+    <string name="ts_keybox_installed">Keybox installed</string>
+    <string name="ts_keybox_imported">Keybox imported</string>
+    <string name="ts_keybox_deleted">Keybox deleted</string>
+    <string name="ts_delete_keybox_title">Delete keybox?</string>
+    <string name="ts_delete_keybox_message">This will remove the currently installed keybox file.</string>
+<string name="ts_chip_valid">Valid</string>
+    <string name="ts_chip_expiring">Expiring</string>
+    <string name="ts_chip_invalid">Invalid chain</string>
+    <string name="ts_chip_unknown_root">Unknown root</string>
+    <string name="ts_chip_checking">Checking</string>
+    <string name="ts_chip_unchecked">Not checked</string>
+    <string name="ts_failed">Failed: %1$s</string>
+    <string name="ts_revocation_status">Revocation status</string>
+    <string name="ts_revocation_checking">Checking…</string>
+    <string name="ts_revocation_valid">Not on Google\'s revocation list</string>
+    <string name="ts_revocation_revoked">Revoked%1$s</string>
+    <string name="ts_revocation_suspended">Suspended%1$s</string>
+<string name="ts_revocation_chain_invalid">Certificate chain invalid</string>
+    <string name="ts_revocation_untrusted_root">Untrusted root certificate</string>
+<string name="ts_revocation_not_yet_checked">Not yet checked</string>
+    <string name="ts_revocation_last_checked">Last checked: %1$s</string>
+    <string name="ts_revocation_error">Check failed: %1$s</string>
+<string name="ts_patch_date_hint" translatable="false">e.g. 2026-07-05, YYYY-MM-05, YYYY-MM-DD, today, or per-package blocks</string>
+<string name="ts_invalid_patch_date">Invalid patch date format</string>
+    <string name="ts_no_patch">No patch level set</string>
+    <string name="ts_security_patch">Security patch level</string>
+    <string name="ts_target_configuration">Target configuration</string>
+    <string name="ts_manage_target_apps">Manage target apps</string>
+    <string name="ts_no_targets">No target apps configured</string>
+    <string name="ts_target_apps_count">%1$d target apps</string>
+    <string name="ts_target_apps_empty_description">Add apps to apply spoofed attestation to them</string>
+    <string name="ts_import_target_list">Import target list</string>
+    <string name="ts_import_target_list_summary">Import a list of target package names from a file</string>
+    <string name="ts_target_list_imported">Target list imported</string>
+    <string name="ts_target_list_invalid">Target list rejected near: %s</string>
+    <string name="ts_verification_mode">Verification mode</string>
+<string name="ts_verification_auto_count">%1$d automatic</string>
+    <string name="ts_verification_cert_count">%1$d certificate</string>
+    <string name="ts_verification_leaf_count">%1$d leaf</string>
+    <string name="ts_verification_skip_count">%1$d skip</string>
+    <string name="ts_mode_auto">Auto</string>
+    <string name="ts_mode_leaf">Leaf certificate</string>
+    <string name="ts_mode_cert">Full certificate</string>
+    <string name="ts_mode_skip">Skip</string>
+    <string name="ts_footer_body">A keybox is fetched and kept valid automatically. The revocation status is checked every 24 hours, and a new keybox is fetched from the official source if the current one is revoked or suspended.\n\nFor manual setup:\n1. Tap \"Fetch latest keybox\" to download one automatically, or import your own from a trusted source.\n2. Open \"Manage target apps\" and select the apps that require integrity checks.\n3. Set target mode to \"Leaf\" if your device has a working TEE; otherwise leave it as Auto.\n4. Recheck your Play Integrity status.\n\nNote: If no valid latest keybox is available, auto-fetch is paused for 24 hours before retrying. Always delete the existing keybox before importing a new one.</string>
+<string name="common_clear_search">Clear search</string>
+    <string name="show_system_apps">Show system apps</string>
+<string name="action_reset">Reset</string>
+<string name="action_search_apps">Search apps</string>
+<string name="spoofing_title">Spoofing</string>
+    <string name="ok">OK</string>
+    <string name="action_deselect_unnecessary">Deselect unnecessary</string>
+    <string name="action_select_all">Select all</string>
+    <string name="hide_developer_status_summary">Hide developer status from apps</string>
+    <string name="hide_developer_status_title">Hide developer status</string>
+    <string name="hide_screen_capture_status_summary">Hide screen capture and screen record status from all applications.</string>
+    <string name="hide_screen_capture_status_title">Hide screen capture status</string>
+    <string name="laboratory_ignore_window_secure_summary">Removes screenshots and screenrecords limits for all applications.</string>
+    <string name="laboratory_ignore_window_secure_title">Ignore window secure flags</string>
+    <string name="miscellaneous_app_downgrade_summary">Allow downgrading system applications, which may result in crashes and data loss</string>
+    <string name="miscellaneous_app_downgrade_title">Allow application downgrade</string>
+    <string name="miscellaneous_block_screenrecord_detection_summary">Prevent apps from knowing when their content is being screen recorded</string>
+    <string name="miscellaneous_block_screenrecord_detection_title">Block screen recording detection</string>
+    <string name="miscellaneous_block_screenshot_detection_summary">Prevent apps from knowing when their content has been screenshot</string>
+    <string name="miscellaneous_block_screenshot_detection_title">Block screenshot detection</string>
+    <string name="miscellaneous_pairip_activity_block_summary">Prevent Play Store apps from launching the \"Get this app from Play\" screen when not installed by the Play Store</string>
+    <string name="miscellaneous_pairip_activity_block_title">Block PairIP license verification</string>
+    <string name="no_storage_restrict_summary">Remove the restriction when selecting folders through Storage Access Framework.</string>
+    <string name="no_storage_restrict_title">No storage restrict</string>
+    <string name="security_summary">Configure privacy and security related features</string>
+    <string name="security_title">Security</string>
+    <string name="refined_settings_title">Refined Settings</string>
+    <string name="refined_settings_summary">Spoofing, Play Integrity, Keybox &amp; privacy tools</string>
+    <string name="los_refined_version_title">Los-Refined version</string>
+    <string name="radio_info_title">Radio info</string>
+    <string name="status_sleep_time">Deep sleep</string>
+    <string name="los_refined_hw_processor">Processor</string>
+    <string name="los_refined_hw_display">Display</string>
+    <string name="los_refined_hw_battery">Battery</string>
+    <string name="los_refined_hw_camera">Camera</string>
+    <string name="los_refined_hw_ram_zram">RAM / ZRAM</string>
+    <string name="los_refined_hw_storage">Storage</string>
+    <plurals name="ts_added_installed_count">
+        <item quantity="one">Added %d app to targets</item>
+        <item quantity="other">Added %d apps to targets</item>
+    </plurals>
+    <!-- PIF / TrickyStore / DuckRKP (imported from RisingOS) -->
+<string name="pif_select_channel">Select channel</string>
+<!-- InfinityX-style spoofing UI (ported) -->
+    <string name="game_spoofing_title">Game spoofing</string>
+    <string name="game_spoofing_summary">Spoof device properties for specific games</string>
+    <string name="spoof_wipe_playstore_title">Clear Play Store data?</string>
+    <string name="spoof_wipe_playstore_message">Integrity verdicts are cached by the Play Store. Clearing its data makes the new configuration take effect right away, but signs the Play Store out and clears its download queue.</string>
+    <string name="spoof_wipe_confirm">Clear data</string>
+
+    <string name="pif_no_config_summary">Fetch a Pixel fingerprint or import a configuration file</string>
+    <string name="pif_config_loaded">Configuration loaded</string>
+
+    <string name="pif_active_model_canary">Spoofing %1$s · Canary</string>
+
+    <string name="pif_fetching">Fetching from Google…</string>
+    <string name="pif_generating">Generating configuration…</string>
+
+    <string name="pif_import">Import</string>
+
+    <string name="pif_reset_flags_title">Reset spoofing options?</string>
+    <string name="pif_reset_flags_message">All spoofing and logging options go back to their defaults. The fingerprint is kept.</string>
+    <string name="pif_settings">Settings</string>
+    <string name="pif_spoof_photos">Spoof Google Photos</string>
+    <string name="pif_spoof_photos_summary">Unlimited original quality backup</string>
+    <string name="pif_spoof_netflix">Spoof Netflix</string>
+    <string name="pif_spoof_netflix_summary">Spoof as a different device for Netflix</string>
+    <string name="pif_spoof_snapchat">Spoof Snapchat</string>
+    <string name="pif_spoof_snapchat_summary">Spoof as a different device for Snapchat</string>
+
+    <string name="pif_no_api_key">Failed to extract Flash Tool API key</string>
+
+    <string name="pif_channel_latest_release">Latest release</string>
+    <string name="pif_channel_latest_release_summary">Fingerprint from the current beta OTA</string>
+    <string name="pif_channel_canary_release">Canary release</string>
+    <string name="pif_channel_canary_release_summary">Newest Canary build from the Android Flash Tool</string>
+    <string name="pif_canary_build">Canary build</string>
+    <string name="pif_beta_build">Beta build</string>
+    <string name="pif_patch_summary">Security patch %1$s</string>
+
+    <string name="pif_value_from_fingerprint">Derived from FINGERPRINT</string>
+    <string name="pif_edit_fingerprint_hint">Format: brand/product/device:release/id/incremental:type/tags. Brand, product, device, release, ID, incremental, type and tags are taken from it.</string>
+    <string name="pif_value_empty">Value cannot be empty</string>
+    <string name="pif_value_not_integer">Must be a whole number</string>
+
+    <string name="pif_flags_title">Spoofing options</string>
+    <string name="pif_flag_spoof_build_title">Spoof build fields</string>
+    <string name="pif_flag_spoof_build_summary">Apply the config\'s Build fields to DroidGuard</string>
+    <string name="pif_flag_spoof_props_title">Spoof system properties</string>
+    <string name="pif_flag_spoof_props_summary">Override fingerprint, security patch and other ro.* properties for DroidGuard</string>
+    <string name="pif_flag_spoof_provider_title">Spoof keystore provider</string>
+    <string name="pif_flag_spoof_provider_summary">Block DroidGuard from reading key attestation certificates. Usually left off when a valid keybox is installed</string>
+    <string name="pif_flag_spoof_signature_title">Spoof ROM signature</string>
+    <string name="pif_flag_spoof_signature_summary">Report a stock platform signature for the android package</string>
+    <string name="pif_flag_spoof_vending_build_title">Spoof Play Store build</string>
+    <string name="pif_flag_spoof_vending_build_summary">Apply the config\'s Build fields to the Play Store</string>
+    <string name="pif_flag_spoof_vending_sdk_title">Spoof Play Store SDK level</string>
+    <string name="pif_flag_spoof_vending_sdk_summary">Report SDK 32 to the Play Store. Only used when Play Store build spoofing is off</string>
+    <string name="pif_logging_title">Logging</string>
+    <string name="pif_flag_debug_title">Debug logging</string>
+    <string name="pif_flag_debug_summary">Log every spoofed field to logcat</string>
+    <string name="pif_flag_verbose_logs_title">Verbose logs</string>
+
+    <string name="ts_import_keybox">Import keybox</string>
+    <string name="ts_replace_keybox">Replace keybox</string>
+    <string name="ts_check_status">Check status</string>
+
+    <string name="ts_keybox_invalid">Keybox rejected: %s</string>
+    <string name="ts_keybox_not_xml">not a keybox XML file</string>
+    <string name="ts_keybox_unreadable">Keybox could not be read</string>
+
+    <string name="ts_keybox_status">Keybox</string>
+    <string name="ts_keybox_keys">Keys</string>
+    <string name="ts_keybox_keys_summary">%1$s · chain of %2$d certificates</string>
+    <string name="ts_keybox_expiry">Certificate expiry</string>
+    <string name="ts_keybox_expiry_summary">Earliest leaf certificate expires on %1$s</string>
+    <string name="ts_days_left">%1$dd left</string>
+
+    <string name="ts_revocation_expiring">Valid, but a certificate expires on %1$s</string>
+
+    <string name="ts_revocation_expired">Certificate expired on %1$s</string>
+
+    <string name="ts_revocation_unverified">Couldn\'t confirm revocation status (no network or Google unreachable)</string>
+
+    <string name="ts_chip_revoked">Revoked</string>
+    <string name="ts_chip_suspended">Suspended</string>
+    <string name="ts_chip_expired">Expired</string>
+
+    <string name="ts_chip_unverified">Unverified</string>
+
+    <string name="ts_download_latest_keybox_title">Download latest keybox</string>
+    <string name="ts_download_latest_keybox_summary">Fetch the latest keybox</string>
+    <string name="ts_download_keybox_success">Keybox downloaded successfully</string>
+    <string name="ts_download_keybox_error">Failed to download keybox</string>
+
+    <string name="ts_patch_stale_chip">Stale</string>
+
+    <string name="ts_invalid_patch">Invalid patch configuration</string>
+    <string name="ts_patch_dialog_message">Enter a date (YYYY-MM-DD), a per-component config using system / vendor / boot / all, or \"no\" to use the device\'s own patch. Leave empty to clear.</string>
+    <string name="ts_patch_device">Device default</string>
+    <string name="ts_patch_custom_blocks">Custom config</string>
+
+    <string name="ts_flag_revoked_title">Keybox revoked</string>
+    <string name="ts_flag_revoked_message">Google lists a certificate in this keybox as revoked. Apps that check attestation will reject it.</string>
+    <string name="ts_flag_suspended_title">Keybox suspended</string>
+    <string name="ts_flag_suspended_message">Google lists a certificate in this keybox as temporarily suspended. It may stop working until it is replaced.</string>
+    <string name="ts_flag_expired_title">Keybox expired</string>
+    <string name="ts_flag_expired_message">A certificate in this keybox expired on %1$s.</string>
+    <string name="ts_flag_expiring_title">Keybox expiring soon</string>
+    <string name="ts_flag_expiring_message">A certificate in this keybox expires on %1$s. Import a newer keybox before then.</string>
+    <string name="ts_flag_chain_title">Invalid certificate chain</string>
+    <string name="ts_flag_chain_message">The keybox failed a local integrity check: %1$s. It may be damaged or malformed.</string>
+    <string name="ts_flag_root_title">Unknown attestation root</string>
+    <string name="ts_flag_root_message">The certificates chain to a root that isn\'t a known Google attestation root. The keybox may not be trusted for Play Integrity.</string>
+    <string name="ts_import_another">Import another</string>
+    <string name="ts_keep_keybox">Keep this keybox</string>
+
+    <string name="ts_add_user_apps">Add user apps</string>
+    <string name="ts_system_apps">System apps</string>
+
+    <string name="gs_add_app">Add app</string>
+    <string name="gs_add_property">Add property</string>
+    <string name="gs_configured_apps">Configured apps</string>
+    <string name="gs_configured_count">%1$d apps</string>
+    <string name="gs_disabled">Disabled</string>
+    <string name="gs_duplicate_key">This property already exists</string>
+    <string name="gs_edit_app">Edit %1$s</string>
+    <string name="gs_edit_hint">Edit the device properties this app sees. Remove a row by clearing its name.</string>
+    <string name="gs_edit_props_short">Edit properties</string>
+    <string name="gs_footer_body">Spoofs Build fields for selected apps. Pick an app, choose a device profile, then edit any field. Force-stop the app after changes.</string>
+    <string name="gs_invalid_key">Property name is invalid</string>
+    <string name="gs_invalid_value">Value for %1$s can\'t be empty</string>
+    <string name="gs_key">Property</string>
+    <string name="gs_no_apps">No apps configured</string>
+    <string name="gs_no_apps_summary">Add an app to start spoofing its device profile</string>
+    <string name="gs_no_matching_apps">No matching apps</string>
+    <string name="gs_profile_custom">Custom</string>
+    <string name="gs_profile_custom_ellipsis">Custom…</string>
+    <string name="gs_profile_short">Profile</string>
+    <string name="gs_remove">Remove</string>
+    <string name="gs_remove_message">Remove %1$s from game spoofing?</string>
+    <string name="gs_remove_title">Remove app</string>
+    <string name="gs_save">Save</string>
+    <string name="gs_select_app">Select app</string>
+    <string name="gs_select_profile">Select profile</string>
+    <string name="gs_value">Value</string>
+
+    <string name="system_badge">System</string>
+
+    <string name="reset">Reset</string>
+</resources>

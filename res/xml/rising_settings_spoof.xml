@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/spoofing_title">
+
+    <Preference
+        android:key="play_integrity_fix"
+        android:title="@string/play_integrity_fix_title"
+        android:summary="@string/play_integrity_fix_summary"
+        android:fragment="com.rising.settings.fragments.PlayIntegrityFix" />
+
+    <!-- TrickyStore -->
+    <Preference
+        android:key="tricky_store"
+        android:title="@string/tricky_store_title"
+        android:summary="@string/tricky_store_summary"
+        android:fragment="com.rising.settings.fragments.TrickyStore" />
+
+    <!-- Game Spoofing -->
+    <Preference
+        android:key="game_spoofing"
+        android:title="@string/game_spoofing_title"
+        android:summary="@string/game_spoofing_summary"
+        android:fragment="com.rising.settings.fragments.GameSpoofing" />
+</PreferenceScreen>

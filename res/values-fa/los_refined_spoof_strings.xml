@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<string name="hide_developer_status_summary">مخفی کردن وضعیت توسعه دهنده از برنامه‌ها</string>
+    <string name="hide_developer_status_title">مخفی کردن وضعیت توسعه دهنده</string>
+    <string name="hide_screen_capture_status_summary">وضعیت عکس از صفحه و ضبط صفحه را از همه برنامه ها مخفی کنید.</string>
+    <string name="hide_screen_capture_status_title">مخفی کردن وضعیت عکسبرداری از صفحه</string>
+    <string name="laboratory_ignore_window_secure_summary">حذف محدودیت‌های اسکرین‌شات و ضبط صفحه برای تمامی برنامه‌ها.</string>
+    <string name="laboratory_ignore_window_secure_title">نادیده گرفتن پرچم‌های امنیتی پنجره</string>
+    <string name="no_storage_restrict_summary">هنگام انتخاب پوشه ها از طریق چارچوب دسترسی به حافظه، محدودیت را بردارید.</string>
+    <string name="no_storage_restrict_title">بدون محدودیت ذخیره‌سازی</string>
+    <string name="ok">قبول</string>
+    <string name="security_summary">ویژگی های مربوط به حریم خصوصی و امنیت را پیکربندی کنید</string>
+    <string name="security_title">امنیت</string>
+    <string name="spoofing_title">جعل کردن</string>
+</resources>

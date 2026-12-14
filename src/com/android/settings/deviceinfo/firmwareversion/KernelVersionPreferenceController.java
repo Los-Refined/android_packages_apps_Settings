@@ -17,12 +17,25 @@
 package com.android.settings.deviceinfo.firmwareversion;
 
 import android.content.Context;
+import android.text.TextUtils;
+import android.util.Log;
+
+import androidx.preference.Preference;
 
 import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.DeviceInfoUtils;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
 // LINT.IfChange
 public class KernelVersionPreferenceController extends BasePreferenceController {
+
+    private static final String TAG = "KernelVersionPrefCtrl";
+    private static final String FILENAME_PROC_VERSION = "/proc/version";
+
+    private boolean mFullKernelVersion = false;
 
     public KernelVersionPreferenceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
@@ -36,6 +49,31 @@ public class KernelVersionPreferenceController extends BasePreferenceController 
     @Override
     public CharSequence getSummary() {
         return DeviceInfoUtils.getFormattedKernelVersion(mContext);
+    }
+
+    @Override
+    public boolean handlePreferenceTreeClick(Preference preference) {
+        if (!TextUtils.equals(preference.getKey(), getPreferenceKey())) {
+            return false;
+        }
+        mFullKernelVersion = !mFullKernelVersion;
+        preference.setSummary(
+                mFullKernelVersion
+                        ? getFullKernelVersion()
+                        : DeviceInfoUtils.getFormattedKernelVersion(mContext));
+        return true;
+    }
+
+    private CharSequence getFullKernelVersion() {
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILENAME_PROC_VERSION), 256)) {
+            String line = reader.readLine();
+            return !TextUtils.isEmpty(line)
+                    ? line
+                    : DeviceInfoUtils.getFormattedKernelVersion(mContext);
+        } catch (IOException e) {
+            Log.e(TAG, "IO Exception when getting kernel version for Device Info screen", e);
+            return DeviceInfoUtils.getFormattedKernelVersion(mContext);
+        }
     }
 }
 // LINT.ThenChange(KernelVersionPreference.kt)
