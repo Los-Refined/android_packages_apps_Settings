@@ -52,6 +52,19 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:order="-125"
+        android:key="top_level_refined_category"
+        android:layout="@layout/settingslib_expressive_untitled_preference_category">
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.rising.settings.fragments.RefinedSettings"
+            android:icon="@drawable/ic_settings_refined_filled"
+            android:key="top_level_refined"
+            android:order="-10"
+            android:title="@string/refined_settings_title"
+            android:summary="@string/refined_settings_summary"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:order="-120"
         android:key="top_level_personalize_category"
         android:layout="@layout/settingslib_expressive_untitled_preference_category">
