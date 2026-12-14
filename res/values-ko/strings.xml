@@ -1005,6 +1005,16 @@
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"현재 HDR/SDR 비율 표시"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"NFC"</string>
     <string name="nfc_secure_settings_title" msgid="2731645608098399794">"기기 잠금 해제 필요"</string>
+    <string name="nfc_presence_check_delay_title">태그 존재 확인 지연 시간</string>
+    <string name="nfc_presence_check_delay_summary">태그가 아직 있는지 확인하기 전에 최소 %1$dms 기다리기</string>
+    <string name="nfc_presence_check_delay_purpose">NFC가 태그가 아직 있는지 확인하기 전에 사용하는 지연 시간</string>
+    <string name="nfc_presence_check_delay_preconditions">기기가 NFC를 지원해야 합니다.</string>
+    <string name="nfc_presence_check_delay_125">125ms</string>
+    <string name="nfc_presence_check_delay_250">250ms</string>
+    <string name="nfc_presence_check_delay_500">500ms</string>
+    <string name="nfc_presence_check_delay_1000">1000ms(권장)</string>
+    <string name="nfc_presence_check_delay_2000">2000ms</string>
+    <string name="nfc_presence_check_delay_5000">5000ms</string>
     <string name="android_beam_settings_title" msgid="2797963824490671295">"Android Beam"</string>
     <string name="android_beam_on_summary" msgid="6067720758437490896">"앱 콘텐츠를 NFC를 통해 전송할 준비 완료"</string>
     <string name="android_beam_off_summary" msgid="5693961375631325042">"사용 안함"</string>

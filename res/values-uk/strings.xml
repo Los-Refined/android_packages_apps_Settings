@@ -1005,6 +1005,16 @@
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"Показувати поточне співвідношення HDR/SDR"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"NFC"</string>
     <string name="nfc_secure_settings_title" msgid="2731645608098399794">"Вимагати розблокування пристрою"</string>
+    <string name="nfc_presence_check_delay_title">Затримка перевірки наявності мітки</string>
+    <string name="nfc_presence_check_delay_summary">Зачекати щонайменше %1$d мс перед перевіркою наявності мітки</string>
+    <string name="nfc_presence_check_delay_purpose">Затримка перед перевіркою NFC наявності мітки</string>
+    <string name="nfc_presence_check_delay_preconditions">Пристрій має підтримувати NFC.</string>
+    <string name="nfc_presence_check_delay_125">125 мс</string>
+    <string name="nfc_presence_check_delay_250">250 мс</string>
+    <string name="nfc_presence_check_delay_500">500 мс</string>
+    <string name="nfc_presence_check_delay_1000">1000 мс (рекомендовано)</string>
+    <string name="nfc_presence_check_delay_2000">2000 мс</string>
+    <string name="nfc_presence_check_delay_5000">5000 мс</string>
     <string name="android_beam_settings_title" msgid="2797963824490671295">"Передавання даних Android"</string>
     <string name="android_beam_on_summary" msgid="6067720758437490896">"Вміст додатка готовий до передачі через NFC"</string>
     <string name="android_beam_off_summary" msgid="5693961375631325042">"Вимкнено"</string>

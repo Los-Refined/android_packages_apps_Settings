@@ -1005,6 +1005,16 @@
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"現在の HDR/SDR 比を表示する"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"NFC"</string>
     <string name="nfc_secure_settings_title" msgid="2731645608098399794">"デバイスのロック解除を必須にする"</string>
+    <string name="nfc_presence_check_delay_title">タグの存在確認の遅延</string>
+    <string name="nfc_presence_check_delay_summary">タグがまだ存在するか確認する前に少なくとも %1$d ミリ秒待機</string>
+    <string name="nfc_presence_check_delay_purpose">NFC がタグの存在を確認する前に使用する遅延</string>
+    <string name="nfc_presence_check_delay_preconditions">NFC に対応している必要があります。</string>
+    <string name="nfc_presence_check_delay_125">125 ミリ秒</string>
+    <string name="nfc_presence_check_delay_250">250 ミリ秒</string>
+    <string name="nfc_presence_check_delay_500">500 ミリ秒</string>
+    <string name="nfc_presence_check_delay_1000">1000 ミリ秒（推奨）</string>
+    <string name="nfc_presence_check_delay_2000">2000 ミリ秒</string>
+    <string name="nfc_presence_check_delay_5000">5000 ミリ秒</string>
     <string name="android_beam_settings_title" msgid="2797963824490671295">"Android ビーム"</string>
     <string name="android_beam_on_summary" msgid="6067720758437490896">"アプリコンテンツをNFCで転送できます"</string>
     <string name="android_beam_off_summary" msgid="5693961375631325042">"OFF"</string>

@@ -19,6 +19,7 @@ package com.android.settings.nfc
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.content.pm.PackageManager
 import android.nfc.NfcAdapter
+import android.provider.Settings
 import com.android.settings.R
 import com.android.settings.connecteddevice.NfcAndPaymentFragment
 import com.android.settings.flags.Flags
@@ -29,6 +30,20 @@ import com.android.settingslib.metadata.preferencesapi.category.Category
 import com.android.settingslib.metadata.preferencesapi.preconditions.Allowed
 import com.android.settingslib.metadata.preferencesapi.preconditions.HardwareUnsupported
 import com.android.settingslib.metadata.preferencesapi.types.AnyBoolean
+import com.android.settingslib.metadata.preferencesapi.types.CustomEnum
+import com.android.settingslib.metadata.preferencesapi.types.EnumApiWithRes
+
+enum class NfcPresenceCheckDelay(
+    override val asApiValue: Int,
+    override val purpose: Int,
+) : EnumApiWithRes<Int> {
+    MS_125(125, R.string.nfc_presence_check_delay_125),
+    MS_250(250, R.string.nfc_presence_check_delay_250),
+    MS_500(500, R.string.nfc_presence_check_delay_500),
+    MS_1000(1000, R.string.nfc_presence_check_delay_1000),
+    MS_2000(2000, R.string.nfc_presence_check_delay_2000),
+    MS_5000(5000, R.string.nfc_presence_check_delay_5000),
+}
 
 @ProvidePreferenceScreen(NfcAndPaymentApiScreen.KEY) // Matches the existing screen key
 class NfcAndPaymentApiScreen :
@@ -112,12 +127,60 @@ class NfcAndPaymentApiScreen :
                 }
             }
         }
+
+        preference(
+            key = PREFERENCE_KEY_PRESENCE_CHECK_DELAY,
+            purpose = R.string.nfc_presence_check_delay_purpose,
+            type = CustomEnum(
+                NfcPresenceCheckDelay::class,
+                R.string.nfc_presence_check_delay_purpose,
+            ),
+        ) {
+            preconditions(R.string.nfc_presence_check_delay_preconditions) {
+                if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_NFC_ANY)) {
+                    Allowed
+                } else {
+                    HardwareUnsupported(R.string.use_nfc_unavailable)
+                }
+            }
+            get {
+                execute {
+                    when (
+                        Settings.Global.getInt(
+                            context.contentResolver,
+                            PRESENCE_CHECK_DELAY_SETTING,
+                            DEFAULT_PRESENCE_CHECK_DELAY,
+                        )
+                    ) {
+                        125 -> NfcPresenceCheckDelay.MS_125
+                        250 -> NfcPresenceCheckDelay.MS_250
+                        500 -> NfcPresenceCheckDelay.MS_500
+                        2000 -> NfcPresenceCheckDelay.MS_2000
+                        5000 -> NfcPresenceCheckDelay.MS_5000
+                        else -> NfcPresenceCheckDelay.MS_1000
+                    }
+                }
+            }
+            set {
+                permissions(WRITE_SECURE_SETTINGS)
+                execute { value ->
+                    Settings.Global.putInt(
+                        context.contentResolver,
+                        PRESENCE_CHECK_DELAY_SETTING,
+                        value.asApiValue,
+                    )
+                }
+            }
+        }
     }
 
     companion object {
         const val KEY = "nfc_and_payment_screen"
         const val PREFERENCE_KEY_USE_NFC = "use_nfc"
         const val PREFERENCE_KEY_SECURE_NFC = "require_device_unlock_for_nfc"
+        const val PREFERENCE_KEY_PRESENCE_CHECK_DELAY = "nfc_presence_check_delay"
+        const val PRESENCE_CHECK_DELAY_SETTING = "nfc_presence_check_delay_ms"
+        const val DEFAULT_PRESENCE_CHECK_DELAY = 1000
         private const val TAG = "NfcAndPaymentApiScreen"
     }
 }

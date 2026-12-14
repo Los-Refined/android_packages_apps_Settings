@@ -2341,6 +2341,18 @@
     <!-- Used in the settings screen to secure NFC [CHAR LIMIT=NONE] -->
     <string name="nfc_secure_settings_title">Require device unlock</string>
 
+    <!-- NFC tag reader presence check delay. -->
+    <string name="nfc_presence_check_delay_title">Tag presence check delay</string>
+    <string name="nfc_presence_check_delay_summary">Wait at least %1$d ms before checking whether the tag is still present</string>
+    <string name="nfc_presence_check_delay_purpose">Delay used before NFC checks whether a tag is still present</string>
+    <string name="nfc_presence_check_delay_preconditions" translatable="false">The device must support NFC.</string>
+    <string name="nfc_presence_check_delay_125">125 ms</string>
+    <string name="nfc_presence_check_delay_250">250 ms</string>
+    <string name="nfc_presence_check_delay_500">500 ms</string>
+    <string name="nfc_presence_check_delay_1000">1000 ms (recommended)</string>
+    <string name="nfc_presence_check_delay_2000">2000 ms</string>
+    <string name="nfc_presence_check_delay_5000">5000 ms</string>
+
     <!-- Used to enter the Android Beam sharing preferences screen. This phrase is a trademark. [CHAR LIMIT=32] -->
     <string name="android_beam_settings_title">Android Beam</string>
     <!-- Used to describe the on state of the Android Beam feature [CHAR LIMIT=NONE] -->

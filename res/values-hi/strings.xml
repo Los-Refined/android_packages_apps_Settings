@@ -1005,6 +1005,16 @@
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"एचडीआर/एसडीआर का मौजूदा रेशियो दिखाएं"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"एनएफ़सी"</string>
     <string name="nfc_secure_settings_title" msgid="2731645608098399794">"डिवाइस को अनलॉक करना ज़रूरी है"</string>
+    <string name="nfc_presence_check_delay_title">टैग की मौजूदगी जाँचने में देरी</string>
+    <string name="nfc_presence_check_delay_summary">टैग के मौजूद होने की जाँच करने से पहले कम से कम %1$d मि॰से॰ प्रतीक्षा करें</string>
+    <string name="nfc_presence_check_delay_purpose">NFC द्वारा टैग की मौजूदगी जाँचने से पहले इस्तेमाल की जाने वाली देरी</string>
+    <string name="nfc_presence_check_delay_preconditions">डिवाइस में NFC का समर्थन होना चाहिए।</string>
+    <string name="nfc_presence_check_delay_125">125 मि॰से॰</string>
+    <string name="nfc_presence_check_delay_250">250 मि॰से॰</string>
+    <string name="nfc_presence_check_delay_500">500 मि॰से॰</string>
+    <string name="nfc_presence_check_delay_1000">1000 मि॰से॰ (अनुशंसित)</string>
+    <string name="nfc_presence_check_delay_2000">2000 मि॰से॰</string>
+    <string name="nfc_presence_check_delay_5000">5000 मि॰से॰</string>
     <string name="android_beam_settings_title" msgid="2797963824490671295">"Android बीम"</string>
     <string name="android_beam_on_summary" msgid="6067720758437490896">"एनएफ़सी के ज़रिए ऐप्लिकेशन की सामग्री भेजने के लिए तैयार"</string>
     <string name="android_beam_off_summary" msgid="5693961375631325042">"बंद"</string>

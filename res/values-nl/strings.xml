@@ -1005,6 +1005,16 @@
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"Toon de huidige HDR/SDR-ratio"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"NFC"</string>
     <string name="nfc_secure_settings_title" msgid="2731645608098399794">"Apparaatontgrendeling vereisen"</string>
+    <string name="nfc_presence_check_delay_title">Vertraging voor aanwezigheidscontrole van tags</string>
+    <string name="nfc_presence_check_delay_summary">Wacht ten minste %1$d ms voordat wordt gecontroleerd of de tag nog aanwezig is</string>
+    <string name="nfc_presence_check_delay_purpose">Vertraging voordat NFC controleert of een tag nog aanwezig is</string>
+    <string name="nfc_presence_check_delay_preconditions">Het apparaat moet NFC ondersteunen.</string>
+    <string name="nfc_presence_check_delay_125">125 ms</string>
+    <string name="nfc_presence_check_delay_250">250 ms</string>
+    <string name="nfc_presence_check_delay_500">500 ms</string>
+    <string name="nfc_presence_check_delay_1000">1000 ms (aanbevolen)</string>
+    <string name="nfc_presence_check_delay_2000">2000 ms</string>
+    <string name="nfc_presence_check_delay_5000">5000 ms</string>
     <string name="android_beam_settings_title" msgid="2797963824490671295">"Android Beam"</string>
     <string name="android_beam_on_summary" msgid="6067720758437490896">"Klaar om app-content te verzenden via NFC"</string>
     <string name="android_beam_off_summary" msgid="5693961375631325042">"Uit"</string>

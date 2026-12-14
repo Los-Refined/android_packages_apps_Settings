@@ -18,6 +18,24 @@
 */
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string-array name="nfc_presence_check_delay_entries">
+        <item>@string/nfc_presence_check_delay_125</item>
+        <item>@string/nfc_presence_check_delay_250</item>
+        <item>@string/nfc_presence_check_delay_500</item>
+        <item>@string/nfc_presence_check_delay_1000</item>
+        <item>@string/nfc_presence_check_delay_2000</item>
+        <item>@string/nfc_presence_check_delay_5000</item>
+    </string-array>
+
+    <string-array name="nfc_presence_check_delay_values" translatable="false">
+        <item>125</item>
+        <item>250</item>
+        <item>500</item>
+        <item>1000</item>
+        <item>2000</item>
+        <item>5000</item>
+    </string-array>
+
     <!-- Display settings.  The delay in inactivity before the screen is turned off. These are shown in a list dialog. -->
     <string-array name="screen_timeout_entries">
         <item>15 seconds</item>

@@ -47,5 +47,12 @@
             settings:userRestriction="no_near_field_communication_radio"
             settings:controller="com.android.settings.nfc.SecureNfcPreferenceController"
             android:summary="@string/nfc_secure_toggle_summary"/>
+
+        <ListPreference
+            android:key="nfc_presence_check_delay"
+            android:title="@string/nfc_presence_check_delay_title"
+            android:entries="@array/nfc_presence_check_delay_entries"
+            android:entryValues="@array/nfc_presence_check_delay_values"
+            settings:controller="com.android.settings.nfc.NfcPresenceCheckDelayPreferenceController" />
     </PreferenceCategory>
 </PreferenceScreen>

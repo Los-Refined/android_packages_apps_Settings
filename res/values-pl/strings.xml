@@ -1005,6 +1005,16 @@
     <string name="show_hdr_sdr_ratio_summary" msgid="986292785096013733">"Pokaż bieżący format obrazu HDR/SDR"</string>
     <string name="nfc_quick_toggle_title" msgid="3607620705230351666">"Komunikacja NFC"</string>
     <string name="nfc_secure_settings_title" msgid="2731645608098399794">"Wymagaj odblokowania urządzenia"</string>
+    <string name="nfc_presence_check_delay_title">Opóźnienie sprawdzania obecności tagu</string>
+    <string name="nfc_presence_check_delay_summary">Odczekaj co najmniej %1$d ms przed sprawdzeniem, czy tag jest nadal obecny</string>
+    <string name="nfc_presence_check_delay_purpose">Opóźnienie używane przed sprawdzeniem przez NFC, czy tag jest nadal obecny</string>
+    <string name="nfc_presence_check_delay_preconditions">Urządzenie musi obsługiwać NFC.</string>
+    <string name="nfc_presence_check_delay_125">125 ms</string>
+    <string name="nfc_presence_check_delay_250">250 ms</string>
+    <string name="nfc_presence_check_delay_500">500 ms</string>
+    <string name="nfc_presence_check_delay_1000">1000 ms (zalecane)</string>
+    <string name="nfc_presence_check_delay_2000">2000 ms</string>
+    <string name="nfc_presence_check_delay_5000">5000 ms</string>
     <string name="android_beam_settings_title" msgid="2797963824490671295">"Android Beam"</string>
     <string name="android_beam_on_summary" msgid="6067720758437490896">"Gotowy do przesyłania danych między aplikacjami przez NFC"</string>
     <string name="android_beam_off_summary" msgid="5693961375631325042">"Wyłączona"</string>
