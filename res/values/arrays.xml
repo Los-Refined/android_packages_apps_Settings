@@ -1814,4 +1814,18 @@
         <item>Quick settings</item>
         <item>Lockscreen</item>
     </string-array>
+
+    <string-array name="pif_verbose_logs_entries">
+        <item>@string/pif_verbose_logs_off</item>
+        <item>@string/pif_verbose_logs_basic</item>
+        <item>@string/pif_verbose_logs_detailed</item>
+        <item>@string/pif_verbose_logs_trace</item>
+    </string-array>
+
+    <string-array name="pif_verbose_logs_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
 </resources>

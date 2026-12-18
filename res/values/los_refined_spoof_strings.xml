@@ -168,6 +168,10 @@
     <string name="pif_flag_debug_title">Debug logging</string>
     <string name="pif_flag_debug_summary">Log every spoofed field to logcat</string>
     <string name="pif_flag_verbose_logs_title">Verbose logs</string>
+    <string name="pif_verbose_logs_off">Off</string>
+    <string name="pif_verbose_logs_basic">Basic</string>
+    <string name="pif_verbose_logs_detailed">Detailed</string>
+    <string name="pif_verbose_logs_trace">Trace</string>
 
     <string name="ts_import_keybox">Import keybox</string>
     <string name="ts_replace_keybox">Replace keybox</string>

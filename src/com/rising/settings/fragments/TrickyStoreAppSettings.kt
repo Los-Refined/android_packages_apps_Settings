@@ -418,7 +418,7 @@ private fun TrickyStoreAppSettingsContent(context: Context) {
                         icon = state.entry.icon,
                         isSystem = state.entry.isSystem,
                         checked = state.entry.isSelected,
-                        shape = SpoofShapes.forIndex(index, filteredApps.size),
+                        shapes = expressiveRowShapes(index, filteredApps.size),
                         onToggle = { enabled ->
                             updateApp(state.entry.packageName) {
                                 it.copy(entry = it.entry.copy(isSelected = enabled))
