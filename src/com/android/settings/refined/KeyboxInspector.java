@@ -28,8 +28,13 @@ import java.io.ByteArrayInputStream;
 import java.io.StringReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CharsetDecoder;
+import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
@@ -44,6 +49,9 @@ final class KeyboxInspector {
             "https://android.googleapis.com/attestation/status?encrypted=0";
     private static final String ROOTS_URL = "https://android.googleapis.com/attestation/root";
     private static final long EXPIRY_WARNING_MS = 14L * 24L * 60L * 60L * 1000L;
+    private static final int MAX_XML_CHARS = 1024 * 1024;
+    private static final int MAX_ENCODED_PAYLOAD_CHARS = (MAX_XML_CHARS * 4 / 3) + 4096;
+    private static final int MAX_REMOTE_BYTES = 2 * 1024 * 1024;
 
     private KeyboxInspector() {}
 
@@ -88,13 +96,23 @@ final class KeyboxInspector {
 
     static String decode(String payload) {
         if (payload == null || payload.trim().isEmpty()) return null;
-        String trimmed = payload.trim();
-        if (trimmed.startsWith("<") || trimmed.startsWith("\uFEFF<")) return trimmed;
+        if (payload.length() > MAX_ENCODED_PAYLOAD_CHARS) return null;
+        String trimmed = sanitize(payload);
+        if (isKeyboxXml(trimmed)) return trimmed;
         try {
-            String xml = new String(Base64.decode(trimmed, Base64.DEFAULT), StandardCharsets.UTF_8)
-                    .trim();
-            return xml.startsWith("<") || xml.startsWith("\uFEFF<") ? xml : null;
+            byte[] encoded = Base64.decode(trimmed, Base64.DEFAULT);
+            String xml = decodeUtf8(encoded).trim();
+            xml = sanitize(xml);
+            return isKeyboxXml(xml) ? xml : null;
         } catch (IllegalArgumentException e) {
+            try {
+                String xml = decodeUtf8(Base64.decode(trimmed, Base64.URL_SAFE)).trim();
+                xml = sanitize(xml);
+                return isKeyboxXml(xml) ? xml : null;
+            } catch (Exception ignored) {
+                return null;
+            }
+        } catch (CharacterCodingException e) {
             return null;
         }
     }
@@ -121,8 +139,8 @@ final class KeyboxInspector {
             for (KeyChain chain : chains) {
                 algorithms.add(normalizeAlgorithm(chain.algorithm));
                 certificates += chain.certificates.size();
-                if (!chain.certificates.isEmpty()) {
-                    earliest = Math.min(earliest, chain.certificates.get(0).getNotAfter().getTime());
+                for (X509Certificate certificate : chain.certificates) {
+                    earliest = Math.min(earliest, certificate.getNotAfter().getTime());
                 }
             }
             return new Summary(chains.size(), certificates,
@@ -143,10 +161,15 @@ final class KeyboxInspector {
             List<KeyChain> parsed = parseChains(xml);
             chains = new ArrayList<>(parsed.size());
             for (KeyChain chain : parsed) {
-                chains.add(new KeyChain(chain.algorithm, orderChain(chain.certificates)));
+                // KeyBoxManager is authoritative and has already matched each private key to
+                // its leaf. Keep the explicit order/signature pass here as a defense-in-depth
+                // check for the status UI and to match Evolution-X's chain inspection path.
+                List<X509Certificate> ordered = orderChain(chain.certificates);
+                verifyOrderedChain(ordered);
+                chains.add(new KeyChain(chain.algorithm, ordered));
             }
         } catch (Exception e) {
-            return new Report(Status.CHAIN_INVALID, "Malformed certificate XML");
+            return new Report(Status.CHAIN_INVALID, validationFailure(e));
         }
         if (chains.isEmpty()) return new Report(Status.CHAIN_INVALID, "No certificates");
 
@@ -173,25 +196,8 @@ final class KeyboxInspector {
 
         long earliestExpiry = Long.MAX_VALUE;
         for (KeyChain chain : chains) {
-            if (chain.certificates.size() < 2) {
-                return new Report(Status.CHAIN_INVALID, "Certificate chain is too short");
-            }
-            earliestExpiry = Math.min(earliestExpiry,
-                    chain.certificates.get(0).getNotAfter().getTime());
-            for (int i = 0; i + 1 < chain.certificates.size(); i++) {
-                try {
-                    chain.certificates.get(i).verify(chain.certificates.get(i + 1).getPublicKey());
-                } catch (Exception e) {
-                    return new Report(Status.CHAIN_INVALID, "Certificate signature mismatch");
-                }
-            }
-            X509Certificate root = chain.certificates.get(chain.certificates.size() - 1);
-            if (root.getSubjectX500Principal().equals(root.getIssuerX500Principal())) {
-                try {
-                    root.verify(root.getPublicKey());
-                } catch (Exception e) {
-                    return new Report(Status.CHAIN_INVALID, "Root is not self-signed");
-                }
+            for (X509Certificate certificate : chain.certificates) {
+                earliestExpiry = Math.min(earliestExpiry, certificate.getNotAfter().getTime());
             }
         }
 
@@ -203,8 +209,7 @@ final class KeyboxInspector {
             return new Report(Status.UNVERIFIED, offline ? "Status and roots unavailable" : "Roots unavailable");
         }
         for (KeyChain chain : chains) {
-            X509Certificate root = chain.certificates.get(chain.certificates.size() - 1);
-            if (!matchesPublicKey(root, roots)) {
+            if (!matchesPublicKey(findChainRoots(chain.certificates), roots)) {
                 return new Report(Status.UNTRUSTED_ROOT, "Root is not in Google's attestation root list");
             }
         }
@@ -217,6 +222,7 @@ final class KeyboxInspector {
 
     private static List<KeyChain> parseChains(String xml) throws Exception {
         if (xml == null || xml.trim().isEmpty()) return Collections.emptyList();
+        if (xml.length() > MAX_XML_CHARS) throw new IllegalArgumentException("Keybox XML is too large");
         XmlPullParser parser = Xml.newPullParser();
         parser.setInput(new StringReader(sanitize(xml)));
         List<KeyChain> result = new ArrayList<>();
@@ -240,13 +246,17 @@ final class KeyboxInspector {
                     inCertificate = true;
                     certificateText = new StringBuilder();
                 }
-            } else if (event == XmlPullParser.TEXT && inCertificate && certificateText != null) {
+            } else if ((event == XmlPullParser.TEXT || event == XmlPullParser.CDSECT)
+                    && inCertificate && certificateText != null) {
                 certificateText.append(parser.getText());
             } else if (event == XmlPullParser.END_TAG) {
                 String name = parser.getName();
                 if ("Certificate".equals(name) && inCertificate) {
                     X509Certificate certificate = parseCertificate(certificateText.toString());
-                    if (certificate != null && certificates != null) certificates.add(certificate);
+                    if (certificates == null || certificate == null) {
+                        throw new IllegalArgumentException("Invalid certificate encoding");
+                    }
+                    certificates.add(certificate);
                     inCertificate = false;
                     certificateText = null;
                 } else if ("CertificateChain".equals(name)) {
@@ -278,34 +288,41 @@ final class KeyboxInspector {
         }
     }
 
-    private static List<X509Certificate> orderChain(List<X509Certificate> input) {
-        if (input.size() < 2) return input;
+    /**
+     * Orders a certificate path from leaf to issuer without replacing the framework validator.
+     * Unordered chains are made inspectable, while ambiguous/disconnected paths remain for the
+     * explicit verification pass (and are rejected there). A chain may end at an intermediate;
+     * a self-signed root is checked only when the last certificate is actually self-issued.
+     */
+    private static List<X509Certificate> orderChain(List<X509Certificate> input) throws Exception {
+        List<X509Certificate> unique = new ArrayList<>();
+        for (X509Certificate certificate : input) {
+            if (!unique.contains(certificate)) unique.add(certificate);
+        }
+        if (unique.size() < 2) return unique;
 
-        X509Certificate leaf = null;
-        for (X509Certificate candidate : input) {
-            boolean signsAnother = false;
-            for (X509Certificate child : input) {
-                if (candidate == child || !candidate.getSubjectX500Principal()
-                        .equals(child.getIssuerX500Principal())) {
+        List<X509Certificate> leaves = new ArrayList<>();
+        for (X509Certificate candidate : unique) {
+            boolean issuesAnother = false;
+            for (X509Certificate child : unique) {
+                if (candidate == child || !candidate.getSubjectX500Principal().equals(
+                        child.getIssuerX500Principal())) {
                     continue;
                 }
                 try {
                     child.verify(candidate.getPublicKey());
-                    signsAnother = true;
+                    issuesAnother = true;
                     break;
                 } catch (Exception ignored) {
                 }
             }
-            if (!signsAnother) {
-                if (leaf != null) return input;
-                leaf = candidate;
-            }
+            if (!issuesAnother) leaves.add(candidate);
         }
-        if (leaf == null) return input;
+        if (leaves.size() != 1) return unique;
 
-        List<X509Certificate> ordered = new ArrayList<>(input.size());
-        List<X509Certificate> remaining = new ArrayList<>(input);
-        X509Certificate current = leaf;
+        List<X509Certificate> ordered = new ArrayList<>(unique.size());
+        List<X509Certificate> remaining = new ArrayList<>(unique);
+        X509Certificate current = leaves.get(0);
         while (current != null) {
             ordered.add(current);
             remaining.remove(current);
@@ -315,14 +332,36 @@ final class KeyboxInspector {
                         candidate.getSubjectX500Principal())) continue;
                 try {
                     current.verify(candidate.getPublicKey());
-                    if (issuer != null) return input;
-                    issuer = candidate;
                 } catch (Exception ignored) {
+                    continue;
                 }
+                if (issuer != null) {
+                    throw new CertificateException("Ambiguous certificate issuer");
+                }
+                issuer = candidate;
             }
             current = issuer;
         }
-        return remaining.isEmpty() ? ordered : input;
+        return remaining.isEmpty() ? ordered : unique;
+    }
+
+    /** Verifies every ordered link and validity interval; does not require a root certificate. */
+    private static void verifyOrderedChain(List<X509Certificate> certificates) throws Exception {
+        if (certificates.isEmpty()) throw new CertificateException("No certificates");
+        for (int i = 0; i < certificates.size(); i++) {
+            X509Certificate certificate = certificates.get(i);
+            certificate.checkValidity();
+            if (i + 1 >= certificates.size()) continue;
+            X509Certificate issuer = certificates.get(i + 1);
+            if (!certificate.getIssuerX500Principal().equals(issuer.getSubjectX500Principal())) {
+                throw new CertificateException("Certificate issuer does not match the chain");
+            }
+            certificate.verify(issuer.getPublicKey());
+        }
+        X509Certificate root = certificates.get(certificates.size() - 1);
+        if (root.getSubjectX500Principal().equals(root.getIssuerX500Principal())) {
+            root.verify(root.getPublicKey());
+        }
     }
 
     private static JSONObject fetchStatusEntries() {
@@ -360,35 +399,106 @@ final class KeyboxInspector {
             if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
                 throw new IllegalStateException("HTTP " + connection.getResponseCode());
             }
+            long contentLength = connection.getContentLengthLong();
+            if (contentLength > MAX_REMOTE_BYTES) {
+                throw new IllegalStateException("Attestation response is too large");
+            }
             try (java.io.InputStream input = connection.getInputStream()) {
-                return new String(input.readAllBytes(), StandardCharsets.UTF_8);
+                java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream();
+                byte[] buffer = new byte[8192];
+                int total = 0;
+                int count;
+                while ((count = input.read(buffer)) != -1) {
+                    if (count > MAX_REMOTE_BYTES - total) {
+                        throw new IllegalStateException("Attestation response is too large");
+                    }
+                    total += count;
+                    output.write(buffer, 0, count);
+                }
+                return decodeUtf8(output.toByteArray());
             }
         } finally {
             connection.disconnect();
         }
     }
 
-    private static boolean matchesPublicKey(X509Certificate root, List<X509Certificate> anchors) {
+    private static boolean matchesPublicKey(List<X509Certificate> candidates,
+            List<X509Certificate> anchors) {
         try {
-            byte[] key = MessageDigest.getInstance("SHA-256")
-                    .digest(root.getPublicKey().getEncoded());
-            for (X509Certificate anchor : anchors) {
-                byte[] anchorKey = MessageDigest.getInstance("SHA-256")
-                        .digest(anchor.getPublicKey().getEncoded());
-                if (MessageDigest.isEqual(key, anchorKey)) return true;
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            for (X509Certificate candidate : candidates) {
+                byte[] key = digest.digest(candidate.getPublicKey().getEncoded());
+                for (X509Certificate anchor : anchors) {
+                    byte[] anchorKey = digest.digest(anchor.getPublicKey().getEncoded());
+                    if (MessageDigest.isEqual(key, anchorKey)) return true;
+                }
             }
         } catch (Exception ignored) {
         }
         return false;
     }
 
-    private static String sanitize(String xml) {
-        String value = xml.trim();
-        while (value.startsWith("\uFEFF") || value.startsWith("\u200B")
-                || value.startsWith("\u200C") || value.startsWith("\u200D")) {
-            value = value.substring(1).trim();
+    /** Returns certificates whose issuer is not present in this chain. */
+    private static List<X509Certificate> findChainRoots(List<X509Certificate> certificates) {
+        if (certificates.size() < 2) return certificates;
+        List<X509Certificate> roots = new ArrayList<>();
+        for (X509Certificate candidate : certificates) {
+            boolean hasIssuer = false;
+            for (X509Certificate issuer : certificates) {
+                if (candidate == issuer || !candidate.getIssuerX500Principal().equals(
+                        issuer.getSubjectX500Principal())) {
+                    continue;
+                }
+                try {
+                    candidate.verify(issuer.getPublicKey());
+                    hasIssuer = true;
+                    break;
+                } catch (Exception ignored) {
+                }
+            }
+            if (!hasIssuer) roots.add(candidate);
         }
-        return value.replaceAll("<!--.*?-->", "").trim();
+        return roots.isEmpty() ? certificates : roots;
+    }
+
+    private static String sanitize(String xml) {
+        // Keep cleanup aligned with the framework loader. In particular, zero-width characters
+        // inside a PEM block must not make a certificate disappear from this inspector while
+        // KeyBoxManager accepts the same document.
+        return KeyBoxManager.sanitizeXml(xml);
+    }
+
+    static boolean isKeyboxXml(String xml) {
+        if (xml == null || xml.length() > MAX_XML_CHARS) return false;
+        String value = sanitize(xml);
+        int start = value.indexOf("<AndroidAttestation");
+        if (start < 0) return false;
+        int after = start + "<AndroidAttestation".length();
+        return after < value.length() && (value.charAt(after) == '>'
+                || Character.isWhitespace(value.charAt(after)));
+    }
+
+    private static String decodeUtf8(byte[] bytes) throws CharacterCodingException {
+        CharsetDecoder decoder = StandardCharsets.UTF_8.newDecoder()
+                .onMalformedInput(CodingErrorAction.REPORT)
+                .onUnmappableCharacter(CodingErrorAction.REPORT);
+        return decoder.decode(ByteBuffer.wrap(bytes)).toString();
+    }
+
+    private static String validationFailure(Throwable failure) {
+        Throwable current = failure;
+        while (current != null) {
+            String message = current.getMessage();
+            if (message != null && !message.trim().isEmpty()) {
+                if (message.contains("Invalid certificate encoding")) {
+                    return "Invalid certificate encoding";
+                }
+                if (message.contains("too large")) return "Keybox XML is too large";
+                return message.trim();
+            }
+            current = current.getCause();
+        }
+        return "Malformed certificate XML";
     }
 
     private static String normalizeAlgorithm(String algorithm) {

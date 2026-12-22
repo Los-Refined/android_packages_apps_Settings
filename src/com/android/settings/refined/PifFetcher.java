@@ -24,6 +24,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 import java.net.URLConnection;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -38,10 +41,12 @@ import java.util.regex.Pattern;
 /** Downloads current Pixel beta OTA metadata and turns it into a PIF config. */
 final class PifFetcher {
     private static final String GOOGLE_URL = "https://developer.android.com";
+    private static final int MAX_VERSIONS_BYTES = 1024 * 1024;
+    private static final int MAX_METADATA_BYTES = 64 * 1024;
     private static final Pattern VERSION_PATTERN = Pattern.compile(
             "(?:https://developer\\.android\\.com)?/about/versions/(\\d+)");
     private static final Pattern OTA_PATTERN = Pattern.compile(
-            "href=\"(https://dl\\.google\\.com/[^\"]*ota/([^/\"]+_beta)[^\"]*?)\"");
+            "href=\"(https://dl\\.google\\.com/[^\"]*/ota/([A-Za-z0-9-]+)_(beta|canary)-[^\"]+)\"");
     private static final Pattern FINGERPRINT_PATTERN = Pattern.compile(
             "(?m)post-build=([^\\r\\n]+)");
     private static final Pattern PATCH_PATTERN = Pattern.compile(
@@ -70,7 +75,8 @@ final class PifFetcher {
     }
 
     static List<Device> fetchDevices() throws IOException {
-        String versionsHtml = readText(new URL(GOOGLE_URL + "/about/versions"), 0);
+        String versionsHtml = readText(new URL(GOOGLE_URL + "/about/versions"),
+                MAX_VERSIONS_BYTES);
         Set<Integer> known = new HashSet<>();
         Matcher versions = VERSION_PATTERN.matcher(versionsHtml);
         while (versions.find()) {
@@ -87,14 +93,14 @@ final class PifFetcher {
         for (int version : candidates) {
             try {
                 String html = readText(new URL(GOOGLE_URL + "/about/versions/"
-                        + version + "/download-ota"), 0);
+                        + version + "/download-ota"), MAX_VERSIONS_BYTES);
                 Matcher ota = OTA_PATTERN.matcher(html);
                 List<Device> devices = new ArrayList<>();
                 Set<String> seen = new HashSet<>();
                 while (ota.find()) {
                     String url = ota.group(1);
-                    String product = ota.group(2);
-                    String codename = product.substring(0, product.length() - "_beta".length());
+                    String codename = ota.group(2);
+                    String product = codename + "_" + ota.group(3);
                     if (!seen.add(codename)) continue;
                     devices.add(new Device(product, codename,
                             DEVICE_MODELS.getOrDefault(codename, codename), url));
@@ -108,9 +114,16 @@ final class PifFetcher {
     }
 
     static JSONObject buildConfig(Device device) throws IOException, JSONException {
-        String metadata = readText(new URL(device.otaUrl), 4096);
+        if (device == null || device.otaUrl == null
+                || !device.otaUrl.startsWith("https://dl.google.com/")) {
+            throw new IOException("Untrusted OTA URL");
+        }
+        String metadata = readText(new URL(device.otaUrl), MAX_METADATA_BYTES);
         String fingerprint = findRequired(FINGERPRINT_PATTERN, metadata, "fingerprint");
         String securityPatch = findRequired(PATCH_PATTERN, metadata, "security patch");
+        if (!isValidFingerprint(fingerprint)) {
+            throw new IOException("Invalid fingerprint");
+        }
         String[] parts = fingerprint.split("/", -1);
         String release = parts.length > 2 && parts[2].contains(":")
                 ? parts[2].substring(parts[2].indexOf(':') + 1) : "";
@@ -142,25 +155,58 @@ final class PifFetcher {
     }
 
     private static String readText(URL url, int maxBytes) throws IOException {
+        if (url == null || !"https".equalsIgnoreCase(url.getProtocol())) {
+            throw new IOException("Only HTTPS sources are supported");
+        }
+        if (maxBytes <= 0) throw new IOException("Missing response size limit");
         URLConnection connection = url.openConnection();
         connection.setConnectTimeout(15_000);
         connection.setReadTimeout(15_000);
+        connection.setUseCaches(false);
         try (InputStream input = connection.getInputStream()) {
             ByteArrayOutputStream output = new ByteArrayOutputStream();
             byte[] buffer = new byte[1024];
             int total = 0;
             int count;
             while ((count = input.read(buffer)) != -1) {
-                if (maxBytes > 0 && total + count > maxBytes) {
-                    count = maxBytes - total;
+                if (count > maxBytes - total) {
+                    throw new IOException("Response is too large");
                 }
-                if (count > 0) {
-                    output.write(buffer, 0, count);
-                    total += count;
-                }
-                if (maxBytes > 0 && total >= maxBytes) break;
+                output.write(buffer, 0, count);
+                total += count;
             }
-            return output.toString(StandardCharsets.UTF_8.name());
+            try {
+                return StandardCharsets.UTF_8.newDecoder()
+                        .onMalformedInput(CodingErrorAction.REPORT)
+                        .onUnmappableCharacter(CodingErrorAction.REPORT)
+                        .decode(ByteBuffer.wrap(output.toByteArray())).toString();
+            } catch (CharacterCodingException e) {
+                throw new IOException("Response is not valid UTF-8", e);
+            }
+        }
+    }
+
+    static boolean isValidFingerprint(String fingerprint) {
+        String[] parts = fingerprint.split("/", -1);
+        if (parts.length != 6 || !parts[2].contains(":") || !parts[4].contains(":")) {
+            return false;
+        }
+        for (String part : parts) {
+            if (part.isEmpty() || part.indexOf('\n') >= 0 || part.indexOf('\r') >= 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    static String decodeUtf8(byte[] bytes) throws IOException {
+        try {
+            return StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(ByteBuffer.wrap(bytes)).toString();
+        } catch (CharacterCodingException e) {
+            throw new IOException("Config is not valid UTF-8", e);
         }
     }
 

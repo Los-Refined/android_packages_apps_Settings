@@ -55,6 +55,7 @@ import java.util.concurrent.Executors;
 /** Dashboard for Refined ROM settings. */
 @SearchIndexable
 public class RefinedSettingsDashboardFragment extends DashboardFragment {
+    private static final int MAX_PIF_IMPORT_BYTES = 64 * 1024;
 
     private static final String TAG = "RefinedSettingsDashboard";
 
@@ -269,7 +270,10 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
         preference.setPersistent(false);
         preference.setChecked(readBoolean(settingKey, defaultValue));
         preference.setOnPreferenceChangeListener((p, value) -> {
-            putSecure(settingKey, Boolean.TRUE.equals(value) ? "1" : "0");
+            if (!putSecure(settingKey, Boolean.TRUE.equals(value) ? "1" : "0")) {
+                toast(R.string.refined_settings_import_error);
+                return false;
+            }
             return true;
         });
     }
@@ -289,11 +293,14 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
         if (keybox != null) {
             String raw = secureValue(TRICKY_KEYBOX);
             String xml = KeyboxInspector.decode(raw);
-            KeyboxInspector.Summary summary = xml == null ? null
-                    : KeyboxInspector.describe(xml);
+            boolean structurallyValid = isStructurallyValidKeybox(xml);
+            KeyboxInspector.Summary summary = structurallyValid
+                    ? KeyboxInspector.describe(xml) : null;
             if (xml == null) {
                 keybox.setSummary(raw.isEmpty() ? R.string.refined_settings_keybox_missing
                         : R.string.refined_settings_keybox_invalid);
+            } else if (!structurallyValid) {
+                keybox.setSummary(R.string.refined_settings_keybox_invalid);
             } else if (summary == null) {
                 keybox.setSummary(getString(R.string.refined_settings_keybox_loaded,
                         xml.getBytes(StandardCharsets.UTF_8).length));
@@ -347,6 +354,15 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
         notifyUiChanged();
     }
 
+    private static boolean isStructurallyValidKeybox(String xml) {
+        if (xml == null) return false;
+        try {
+            return KeyBoxManager.validate(xml) == null;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     /** Callback used by the Compose surface to re-read secure settings after an async action. */
     public void setUiRefreshCallback(Runnable callback) {
         mUiRefreshCallback = callback;
@@ -384,7 +400,7 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
     }
 
     public boolean hasKeyboxForUi() {
-        return KeyboxInspector.decode(secureValue(TRICKY_KEYBOX)) != null;
+        return isStructurallyValidKeybox(KeyboxInspector.decode(secureValue(TRICKY_KEYBOX)));
     }
 
     public String getKeyboxStatusForUi() {
@@ -393,6 +409,9 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
         if (xml == null) {
             return raw.isEmpty() ? getString(R.string.refined_settings_keybox_missing)
                     : getString(R.string.refined_settings_keybox_invalid);
+        }
+        if (!isStructurallyValidKeybox(xml)) {
+            return getString(R.string.refined_settings_keybox_invalid);
         }
         if (mKeyboxCheckSummary != null) return mKeyboxCheckSummary;
         KeyboxInspector.Summary summary = KeyboxInspector.describe(xml);
@@ -434,12 +453,18 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
     }
 
     public void setSecureFlagForUi(String key, boolean value) {
-        putSecure(key, value ? "1" : "0");
+        if (!putSecure(key, value ? "1" : "0")) {
+            toast(R.string.refined_settings_import_error);
+            return;
+        }
         refreshPreferences();
     }
 
     public void deletePifForUi() {
-        putSecure(PIF_CONFIG, "");
+        if (!putSecure(PIF_CONFIG, "")) {
+            toast(R.string.refined_settings_import_error);
+            return;
+        }
         refreshPreferences();
         toast(R.string.refined_settings_removed);
     }
@@ -480,7 +505,10 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
 
     public void deleteKeyboxForUi() {
         mKeyboxCheckSummary = null;
-        putSecure(TRICKY_KEYBOX, "");
+        if (!putSecure(TRICKY_KEYBOX, "")) {
+            toast(R.string.refined_settings_import_error);
+            return;
+        }
         refreshPreferences();
         toast(R.string.refined_settings_removed);
     }
@@ -592,15 +620,13 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
             try (java.io.InputStream input = requireContext().getContentResolver()
                     .openInputStream(uri)) {
                 if (input == null) throw new java.io.IOException("No input stream");
-                bytes = readAllBytes(input);
+                bytes = readAllBytes(input, MAX_PIF_IMPORT_BYTES);
             }
-            String content = new String(bytes, StandardCharsets.UTF_8);
-            if (content.trim().isEmpty()) {
-                toast(R.string.refined_settings_import_error);
-                return;
+            String content = PifFetcher.decodeUtf8(bytes).trim();
+            JSONObject config = normalizePifPayload(content);
+            if (!putSecure(PIF_CONFIG, config.toString(2))) {
+                throw new java.io.IOException("Could not save PIF config");
             }
-            if (content.trim().startsWith("{")) new JSONObject(content);
-            putSecure(PIF_CONFIG, content.trim());
             refreshPreferences();
             toast(R.string.refined_settings_saved);
         } catch (Exception e) {
@@ -641,7 +667,10 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
             try {
                 JSONObject config = PifFetcher.buildConfig(device);
                 post(() -> {
-                    putSecure(PIF_CONFIG, config.toString());
+                    if (!putSecure(PIF_CONFIG, config.toString())) {
+                        toast(R.string.refined_settings_import_error);
+                        return;
+                    }
                     refreshPreferences();
                     toast(R.string.refined_settings_pif_fetched);
                 });
@@ -651,14 +680,50 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
         });
     }
 
-    private static byte[] readAllBytes(java.io.InputStream input) throws java.io.IOException {
+    private static byte[] readAllBytes(java.io.InputStream input, int maxBytes)
+            throws java.io.IOException {
         java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream();
         byte[] buffer = new byte[8192];
         int count;
+        int total = 0;
         while ((count = input.read(buffer)) != -1) {
+            if (count > maxBytes - total) {
+                throw new java.io.IOException("PIF config is too large");
+            }
             output.write(buffer, 0, count);
+            total += count;
         }
         return output.toByteArray();
+    }
+
+    private static JSONObject normalizePifPayload(String raw) throws Exception {
+        if (raw == null || raw.trim().isEmpty()) {
+            throw new java.io.IOException("PIF config is empty");
+        }
+        String content = raw.trim();
+        JSONObject config;
+        if (content.startsWith("{")) {
+            config = new JSONObject(content);
+        } else {
+            config = new JSONObject();
+            for (String line : content.split("\\r?\\n")) {
+                String value = line.trim();
+                if (value.isEmpty() || value.startsWith("#") || value.startsWith("//")) {
+                    continue;
+                }
+                int separator = value.indexOf('=');
+                if (separator <= 0) continue;
+                String key = value.substring(0, separator).trim();
+                String item = value.substring(separator + 1).trim();
+                if (!key.isEmpty()) config.put(key, item);
+            }
+        }
+        String fingerprint = config.optString("FINGERPRINT", "").trim();
+        if (fingerprint.isEmpty() || !PifFetcher.isValidFingerprint(fingerprint)) {
+            throw new java.io.IOException("PIF config has no valid FINGERPRINT");
+        }
+        config.put("FINGERPRINT", fingerprint);
+        return config;
     }
 
     private void fetchKeybox() {
@@ -672,14 +737,19 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
                     throw new java.io.IOException(report.reason);
                 }
                 post(() -> {
-                    mKeyboxCheckSummary = null;
-                    putSecure(TRICKY_KEYBOX, Base64.encodeToString(
-                            content.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP));
+                    if (!putSecure(TRICKY_KEYBOX, Base64.encodeToString(
+                            content.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP))) {
+                        toast(R.string.refined_settings_import_error);
+                        return;
+                    }
+                    mKeyboxCheckSummary = getString(R.string.refined_settings_keybox_check_result,
+                            report.status.name(), report.reason);
                     refreshPreferences();
-                    toast(R.string.refined_settings_keybox_fetched);
+                    toast(isOnlineTrusted(report) ? R.string.refined_settings_keybox_fetched
+                            : R.string.refined_settings_saved);
                 });
             } catch (Exception e) {
-                post(() -> showKeyboxRejected(e.getMessage()));
+                post(() -> showKeyboxRejected(e.getMessage(), true));
             }
         });
     }
@@ -694,33 +764,44 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
                 String content = KeyboxFetcher.extractCapture(KeyboxFetcher.readCapture(input));
                 String validation = KeyBoxManager.validate(content);
                 if (validation != null) {
-                    post(() -> showKeyboxRejected(validation));
+                    post(() -> showKeyboxRejected(validation, false));
                     return;
                 }
                 KeyboxInspector.Report report = KeyboxInspector.inspect(content);
                 if (isKeyboxRejected(report)) {
-                    post(() -> showKeyboxRejected(report.reason));
+                    post(() -> showKeyboxRejected(report.reason, false));
                     return;
                 }
                 post(() -> {
-                    mKeyboxCheckSummary = null;
-                    putSecure(TRICKY_KEYBOX, Base64.encodeToString(
-                            content.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP));
+                    if (!putSecure(TRICKY_KEYBOX, Base64.encodeToString(
+                            content.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP))) {
+                        toast(R.string.refined_settings_import_error);
+                        return;
+                    }
+                    mKeyboxCheckSummary = getString(R.string.refined_settings_keybox_check_result,
+                            report.status.name(), report.reason);
                     refreshPreferences();
                     toast(R.string.refined_settings_saved);
                 });
             } catch (Exception e) {
-                post(() -> showKeyboxRejected(e.getMessage()));
+                post(() -> showKeyboxRejected(e.getMessage(), false));
             }
         });
     }
 
     private static boolean isKeyboxRejected(KeyboxInspector.Report report) {
+        // KeyBoxManager.validate() and the inspector must both accept the material before this
+        // method is reached. Online trust is a separate state: UNVERIFIED and UNTRUSTED_ROOT
+        // are never called VALID, but they do not discard a structurally valid user keybox.
         return report.status == KeyboxInspector.Status.CHAIN_INVALID
                 || report.status == KeyboxInspector.Status.REVOKED
                 || report.status == KeyboxInspector.Status.SUSPENDED
-                || report.status == KeyboxInspector.Status.EXPIRED
-                || report.status == KeyboxInspector.Status.UNTRUSTED_ROOT;
+                || report.status == KeyboxInspector.Status.EXPIRED;
+    }
+
+    private static boolean isOnlineTrusted(KeyboxInspector.Report report) {
+        return report.status == KeyboxInspector.Status.VALID
+                || report.status == KeyboxInspector.Status.EXPIRING_SOON;
     }
 
     private void showKeyboxSourceEditor(boolean fetchAfterSave) {
@@ -738,7 +819,10 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
                         toast(R.string.refined_settings_keybox_source_invalid);
                         return;
                     }
-                    putSecure(TRICKY_KEYBOX_SOURCE, source);
+                    if (!putSecure(TRICKY_KEYBOX_SOURCE, source)) {
+                        toast(R.string.refined_settings_import_error);
+                        return;
+                    }
                     refreshPreferences();
                     toast(R.string.refined_settings_saved);
                     if (fetchAfterSave) fetchKeybox();
@@ -746,25 +830,33 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
                 .show();
     }
 
-    private void showKeyboxRejected(String reason) {
+    private void showKeyboxRejected(String reason, boolean allowSourceEditor) {
         String detail = reason == null || reason.trim().isEmpty()
                 ? getString(R.string.refined_settings_keybox_invalid) : reason.trim();
-        new MaterialAlertDialogBuilder(requireContext())
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.refined_settings_keybox_fetch_invalid_title)
                 .setMessage(getString(R.string.refined_settings_keybox_fetch_invalid_message,
                         detail))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setNeutralButton(R.string.refined_settings_keybox_import_another,
-                        (dialog, which) -> mKeyboxImportLauncher.launch(new String[] {"*/*"}))
-                .setPositiveButton(R.string.refined_settings_keybox_use_source,
-                        (dialog, which) -> showKeyboxSourceEditor(true))
-                .show();
+                        (dialog, which) -> mKeyboxImportLauncher.launch(new String[] {"*/*"}));
+        if (allowSourceEditor) {
+            builder.setPositiveButton(R.string.refined_settings_keybox_use_source,
+                    (dialog, which) -> showKeyboxSourceEditor(true));
+        }
+        builder.show();
     }
 
     private void checkKeybox() {
-        String xml = KeyboxInspector.decode(secureValue(TRICKY_KEYBOX));
+        String raw = secureValue(TRICKY_KEYBOX);
+        String xml = KeyboxInspector.decode(raw);
         if (xml == null) {
-            toast(R.string.refined_settings_keybox_missing);
+            toast(raw.isEmpty() ? R.string.refined_settings_keybox_missing
+                    : R.string.refined_settings_keybox_invalid);
+            return;
+        }
+        if (!isStructurallyValidKeybox(xml)) {
+            toast(R.string.refined_settings_keybox_invalid);
             return;
         }
         toast(R.string.refined_settings_keybox_checking);
@@ -808,15 +900,18 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.refined_settings_save, (dialog, which) -> {
                     String value = input.getText().toString().trim();
-                    if (PIF_CONFIG.equals(secureKey) && value.startsWith("{")) {
+                    if (PIF_CONFIG.equals(secureKey)) {
                         try {
-                            new JSONObject(value);
+                            value = normalizePifPayload(value).toString(2);
                         } catch (Exception e) {
                             toast(R.string.refined_settings_import_error);
                             return;
                         }
                     }
-                    putSecure(secureKey, value);
+                    if (!putSecure(secureKey, value)) {
+                        toast(R.string.refined_settings_import_error);
+                        return;
+                    }
                     refreshPreferences();
                     toast(R.string.refined_settings_saved);
                 })
@@ -830,15 +925,20 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.delete, (dialog, which) -> {
                     mKeyboxCheckSummary = null;
-                    putSecure(PIF_CONFIG, "");
-                    putSecure(PIF_PHOTOS, "");
-                    putSecure(PIF_NETFLIX, "");
-                    putSecure(PIF_SNAPCHAT, "");
-                    putSecure(GAME_PROPS, "");
-                    putSecure(TRICKY_TARGETS, "");
-                    putSecure(TRICKY_KEYBOX, "");
-                    putSecure(TRICKY_KEYBOX_SOURCE, "");
-                    putSecure(TRICKY_PATCH, "");
+                    boolean success = true;
+                    success &= putSecure(PIF_CONFIG, "");
+                    success &= putSecure(PIF_PHOTOS, "");
+                    success &= putSecure(PIF_NETFLIX, "");
+                    success &= putSecure(PIF_SNAPCHAT, "");
+                    success &= putSecure(GAME_PROPS, "");
+                    success &= putSecure(TRICKY_TARGETS, "");
+                    success &= putSecure(TRICKY_KEYBOX, "");
+                    success &= putSecure(TRICKY_KEYBOX_SOURCE, "");
+                    success &= putSecure(TRICKY_PATCH, "");
+                    if (!success) {
+                        toast(R.string.refined_settings_import_error);
+                        return;
+                    }
                     refreshPreferences();
                     toast(R.string.refined_settings_removed);
                 })
@@ -852,8 +952,7 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
             if (raw.trim().startsWith("{")) {
                 JSONObject config = new JSONObject(raw);
                 config.put(key, value);
-                putSecure(PIF_CONFIG, config.toString());
-                return true;
+                return putSecure(PIF_CONFIG, config.toString());
             }
             String[] lines = raw.split("\\n", -1);
             StringBuilder updated = new StringBuilder(raw.length() + key.length() + 8);
@@ -874,8 +973,7 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
                 if (updated.length() > 0) updated.append('\n');
                 updated.append(key).append('=').append(value);
             }
-            putSecure(PIF_CONFIG, updated.toString());
-            return true;
+            return putSecure(PIF_CONFIG, updated.toString());
         } catch (Exception e) {
             return false;
         }
@@ -928,8 +1026,8 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
         return value == null ? "" : value;
     }
 
-    private void putSecure(String key, String value) {
-        Settings.Secure.putString(requireContext().getContentResolver(), key, value);
+    private boolean putSecure(String key, String value) {
+        return Settings.Secure.putString(requireContext().getContentResolver(), key, value);
     }
 
     private void toast(int message) {

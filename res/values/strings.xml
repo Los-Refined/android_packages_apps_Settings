@@ -56,12 +56,12 @@
     <string name="refined_settings_keybox_fetching">Downloading keybox…</string>
     <string name="refined_settings_keybox_fetched">Keybox downloaded and validated</string>
     <string name="refined_settings_keybox_fetch_invalid_title">Keybox was not accepted</string>
-    <string name="refined_settings_keybox_fetch_invalid_message">The keybox could not be accepted: %1$s\nChoose another HTTPS source or import a different XML file.</string>
+    <string name="refined_settings_keybox_fetch_invalid_message">The keybox could not be accepted: %1$s\nChoose another HTTPS source or import a different user-provided keybox.</string>
     <string name="refined_settings_keybox_use_source">Use another source</string>
     <string name="refined_settings_keybox_import_another">Import another keybox</string>
     <string name="refined_settings_keybox_source_invalid">The keybox source must be a valid HTTPS URL</string>
     <string name="refined_settings_keybox_import_title">Import keybox</string>
-    <string name="refined_settings_keybox_import_summary">Load a user-provided XML keybox; no keybox is shipped with the ROM</string>
+    <string name="refined_settings_keybox_import_summary">Load a user-provided XML keybox or PEM bundle; no keybox is shipped with the ROM</string>
     <string name="refined_settings_keybox_status_title">Keybox status</string>
     <string name="refined_settings_keybox_loaded_details">Keybox loaded (%1$d bytes, %2$d keys, %3$d certificates, %4$s)</string>
     <string name="refined_settings_keybox_check_title">Check keybox online</string>

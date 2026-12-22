@@ -43,12 +43,12 @@
     <string name="refined_settings_keybox_fetching">A transferir a keybox…</string>
     <string name="refined_settings_keybox_fetched">Keybox transferida e validada</string>
     <string name="refined_settings_keybox_fetch_invalid_title">A keybox não foi aceite</string>
-    <string name="refined_settings_keybox_fetch_invalid_message">Não foi possível aceitar a keybox: %1$s\nEscolha outra fonte HTTPS ou importe outro ficheiro XML.</string>
+    <string name="refined_settings_keybox_fetch_invalid_message">Não foi possível aceitar a keybox: %1$s\nEscolha outra fonte HTTPS ou importe outra keybox fornecida pelo utilizador.</string>
     <string name="refined_settings_keybox_use_source">Utilizar outra fonte</string>
     <string name="refined_settings_keybox_import_another">Importar outra keybox</string>
     <string name="refined_settings_keybox_source_invalid">A fonte da keybox tem de ser um URL HTTPS válido</string>
     <string name="refined_settings_keybox_import_title">Importar keybox</string>
-    <string name="refined_settings_keybox_import_summary">Carregar uma keybox XML fornecida pelo utilizador; nenhuma keybox é enviada com a ROM</string>
+    <string name="refined_settings_keybox_import_summary">Carregar uma keybox XML ou bundle PEM fornecido pelo utilizador; nenhuma keybox é enviada com a ROM</string>
     <string name="refined_settings_keybox_status_title">Estado da keybox</string>
     <string name="refined_settings_keybox_loaded_details">Keybox transferida (%1$d bytes, %2$d chaves, %3$d certificados, %4$s)</string>
     <string name="refined_settings_keybox_check_title">Verificar a keybox online</string>
