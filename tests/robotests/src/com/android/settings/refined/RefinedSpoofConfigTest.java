@@ -65,4 +65,21 @@ public class RefinedSpoofConfigTest {
     public void normalizePatch_acceptsFrameworkNoSentinel() throws Exception {
         assertThat(RefinedSpoofConfig.normalizePatch("no")).isEqualTo("no");
     }
+
+    @Test
+    public void normalizeTensorTargets_deduplicatesCommaAndLineSeparatedPackages() throws Exception {
+        assertThat(RefinedSpoofConfig.normalizeTensorTargets(
+                "com.example.ai, com.example.ai\ncom.google.android.apps.photos"))
+                .isEqualTo("com.example.ai,com.google.android.apps.photos");
+    }
+
+    @Test
+    public void normalizeTensorTargets_rejectsInvalidPackage() {
+        try {
+            RefinedSpoofConfig.normalizeTensorTargets("com.example.ai;bad");
+        } catch (Exception expected) {
+            return;
+        }
+        throw new AssertionError("invalid Tensor target was accepted");
+    }
 }

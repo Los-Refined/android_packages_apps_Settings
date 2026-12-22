@@ -76,6 +76,10 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
     private static final String TRICKY_ENABLED = "spoof_trickystore_enabled";
     private static final String TRICKY_AUTO_TARGET = "spoof_trickystore_auto_target";
     private static final String TRICKY_KEYBOX_ALERTS = "spoof_trickystore_keybox_alerts";
+    private static final String TENSOR_SPOOF = Settings.Secure.PI_TENSOR_SPOOF;
+    private static final String TENSOR_SPOOF_EXPIRES_AT =
+            Settings.Secure.PI_TENSOR_SPOOF_EXPIRES_AT;
+    private static final String TENSOR_TARGETS = Settings.Secure.PI_TENSOR_TARGETS;
     private static final String TRICKY_LAST_STATUS = "spoof_trickystore_last_revocation_status";
     private static final String TRICKY_LAST_REASON = "spoof_trickystore_last_revocation_reason";
     private static final String TRICKY_LAST_CHECKED = "spoof_trickystore_last_revocation_check";
@@ -181,6 +185,12 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
         resolver.registerContentObserver(Settings.System.getUriFor(TRICKY_ENABLED), false,
                 mSettingsObserver);
         resolver.registerContentObserver(Settings.System.getUriFor(TRICKY_AUTO_TARGET), false,
+                mSettingsObserver);
+        resolver.registerContentObserver(Settings.Secure.getUriFor(TENSOR_SPOOF), false,
+                mSettingsObserver);
+        resolver.registerContentObserver(Settings.Secure.getUriFor(TENSOR_SPOOF_EXPIRES_AT), false,
+                mSettingsObserver);
+        resolver.registerContentObserver(Settings.Secure.getUriFor(TENSOR_TARGETS), false,
                 mSettingsObserver);
         resolver.registerContentObserver(Settings.Secure.getUriFor(TRICKY_KEYBOX_ALERTS), false,
                 mSettingsObserver);
@@ -460,6 +470,50 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
             return;
         }
         refreshPreferences();
+    }
+
+    public boolean isTensorSpoofEnabledForUi() {
+        return readBoolean(TENSOR_SPOOF, false);
+    }
+
+    public void setTensorSpoofEnabledForUi(boolean enabled) {
+        if (!putSecure(TENSOR_SPOOF, enabled ? "1" : "0")) {
+            toast(R.string.refined_settings_import_error);
+            return;
+        }
+        if (!enabled) putSecure(TENSOR_SPOOF_EXPIRES_AT, "0");
+        refreshPreferences();
+    }
+
+    public String getTensorTargetsSummaryForUi() {
+        String raw = secureValue(TENSOR_TARGETS);
+        if (raw.isEmpty()) return getString(R.string.refined_settings_tensor_targets_none);
+        int count = 0;
+        for (String target : raw.split(",")) {
+            if (!target.trim().isEmpty()) count++;
+        }
+        return getString(R.string.refined_settings_tensor_targets_count, count);
+    }
+
+    public boolean isTensorTimedForUi() {
+        long expiresAt = Settings.Secure.getLong(requireContext().getContentResolver(),
+                TENSOR_SPOOF_EXPIRES_AT, 0L);
+        return expiresAt > System.currentTimeMillis();
+    }
+
+    public void setTensorTimedForUi(boolean enabled) {
+        long expiresAt = enabled
+                ? System.currentTimeMillis() + 60L * 60L * 1000L : 0L;
+        if (!putSecure(TENSOR_SPOOF_EXPIRES_AT, Long.toString(expiresAt))) {
+            toast(R.string.refined_settings_import_error);
+            return;
+        }
+        refreshPreferences();
+    }
+
+    public void editTensorTargetsForUi() {
+        showEditor(getString(R.string.refined_settings_tensor_targets_title),
+                secureValue(TENSOR_TARGETS), TENSOR_TARGETS);
     }
 
     public boolean areKeyboxAlertsEnabledForUi() {
@@ -1078,6 +1132,13 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
                             value = RefinedSpoofConfig.normalizeGameProps(value);
                         } catch (Exception e) {
                             toast(R.string.refined_settings_game_props_invalid);
+                            return;
+                        }
+                    } else if (TENSOR_TARGETS.equals(secureKey)) {
+                        try {
+                            value = RefinedSpoofConfig.normalizeTensorTargets(value);
+                        } catch (Exception e) {
+                            toast(R.string.refined_settings_tensor_target_invalid);
                             return;
                         }
                     }

@@ -93,6 +93,17 @@
     <string name="refined_settings_game_props_title">Game property profiles</string>
     <string name="refined_settings_game_props_summary">JSON map of package names to Build property overrides</string>
     <string name="refined_settings_game_props_invalid">Game Props must be JSON with a games object and scalar property values</string>
+    <string name="refined_settings_tensor_category">Tensor feature spoof</string>
+    <string name="refined_settings_tensor_title">Tensor features</string>
+    <string name="refined_settings_tensor_summary">Unlock selected Pixel Tensor and AI features for chosen apps</string>
+    <string name="refined_settings_tensor_enabled_title">Enable Tensor spoof</string>
+    <string name="refined_settings_tensor_enabled_summary">Report Pixel Tensor hardware features only to selected applications</string>
+    <string name="refined_settings_tensor_timed_title">Timed session (1 hour)</string>
+    <string name="refined_settings_tensor_timed_summary">Automatically disable the Tensor spoof after one hour</string>
+    <string name="refined_settings_tensor_targets_title">Target applications</string>
+    <string name="refined_settings_tensor_targets_none">No applications selected</string>
+    <string name="refined_settings_tensor_targets_count">%1$d applications selected</string>
+    <string name="refined_settings_tensor_target_invalid">Enter valid package names separated by commas or new lines</string>
     <string name="refined_settings_patch_invalid">The TrickyStore patch configuration is invalid</string>
     <string name="refined_settings_reset_title">Reset Refined integrity settings</string>
     <string name="refined_settings_reset_summary">Remove PIF, TrickyStore and game spoofing configuration</string>

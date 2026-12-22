@@ -107,7 +107,7 @@ import com.android.settingslib.spa.framework.theme.SettingsRadius
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.android.settingslib.spa.framework.theme.settingsBackground
 
-private enum class RefinedPage { HOME, PIF, TRICKY_STORE, DEVELOPMENT }
+private enum class RefinedPage { HOME, PIF, TRICKY_STORE, TENSOR, DEVELOPMENT }
 
 private object RefinedShapes {
     val outer = SettingsRadius.large2
@@ -174,10 +174,15 @@ private fun RefinedSettingsContent(host: RefinedSettingsDashboardFragment) {
             host = host,
             onPif = { page = RefinedPage.PIF },
             onTrickyStore = { page = RefinedPage.TRICKY_STORE },
+            onTensor = { page = RefinedPage.TENSOR },
             onDevelopment = { page = RefinedPage.DEVELOPMENT },
         )
         RefinedPage.PIF -> RefinedPifPage(host, onBack = { page = RefinedPage.HOME })
         RefinedPage.TRICKY_STORE -> RefinedTrickyStorePage(
+            host,
+            onBack = { page = RefinedPage.HOME },
+        )
+        RefinedPage.TENSOR -> RefinedTensorPage(
             host,
             onBack = { page = RefinedPage.HOME },
         )
@@ -547,6 +552,7 @@ private fun RefinedHome(
     host: RefinedSettingsDashboardFragment,
     onPif: () -> Unit,
     onTrickyStore: () -> Unit,
+    onTensor: () -> Unit,
     onDevelopment: () -> Unit,
 ) {
     RefinedScreen {
@@ -585,6 +591,14 @@ private fun RefinedHome(
                             "spoof_gameprops_config",
                         )
                     },
+                )
+            }
+            item {
+                RefinedNavRow(
+                    stringResource(R.string.refined_settings_tensor_title),
+                    host.getTensorTargetsSummaryForUi(),
+                    Icons.Rounded.Tune,
+                    onClick = onTensor,
                 )
             }
             item {
@@ -963,6 +977,49 @@ private fun RefinedDevelopmentPage(
             }
         }
         RefinedFooter(stringResource(R.string.refined_settings_developer_options_summary))
+    }
+}
+
+@Composable
+private fun RefinedTensorPage(
+    host: RefinedSettingsDashboardFragment,
+    onBack: () -> Unit,
+) {
+    val enabled = host.isTensorSpoofEnabledForUi()
+    RefinedScreen {
+        RefinedBack(onBack)
+        RefinedHeader(
+            stringResource(R.string.refined_settings_tensor_title),
+            host.getTensorTargetsSummaryForUi(),
+            Icons.Rounded.Tune,
+        )
+        RefinedGroup(stringResource(R.string.refined_settings_tensor_category)) {
+            item {
+                RefinedSwitchRow(
+                    stringResource(R.string.refined_settings_tensor_enabled_title),
+                    stringResource(R.string.refined_settings_tensor_enabled_summary),
+                    checked = enabled,
+                ) { host.setTensorSpoofEnabledForUi(it) }
+            }
+            item {
+                RefinedSwitchRow(
+                    stringResource(R.string.refined_settings_tensor_timed_title),
+                    stringResource(R.string.refined_settings_tensor_timed_summary),
+                    checked = host.isTensorTimedForUi(),
+                    enabled = enabled,
+                ) { host.setTensorTimedForUi(it) }
+            }
+            item {
+                RefinedNavRow(
+                    stringResource(R.string.refined_settings_tensor_targets_title),
+                    host.getTensorTargetsSummaryForUi(),
+                    Icons.Rounded.Tune,
+                    enabled = enabled,
+                    onClick = host::editTensorTargetsForUi,
+                )
+            }
+        }
+        RefinedFooter(stringResource(R.string.refined_settings_tensor_summary))
     }
 }
 

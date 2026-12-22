@@ -145,6 +145,22 @@ final class RefinedSpoofConfig {
         return config.toString(2);
     }
 
+    static String normalizeTensorTargets(String raw) throws Exception {
+        String value = raw == null ? "" : raw.replaceFirst("^\\uFEFF", "").trim();
+        if (value.isEmpty()) return "";
+
+        java.util.ArrayList<String> targets = new java.util.ArrayList<>();
+        for (String token : value.split("[,\\r\\n]+")) {
+            String packageName = token.trim();
+            if (packageName.isEmpty()) continue;
+            if (!isPackageName(packageName)) {
+                throw new IllegalArgumentException("Invalid Tensor target package");
+            }
+            if (!targets.contains(packageName)) targets.add(packageName);
+        }
+        return String.join(",", targets);
+    }
+
     private static void validatePatchPackages(JSONObject packages) throws Exception {
         if (packages == null) throw new IllegalArgumentException("Invalid patch packages");
         Iterator<String> names = packages.keys();
