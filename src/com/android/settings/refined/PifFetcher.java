@@ -16,6 +16,7 @@
 
 package com.android.settings.refined;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -106,7 +107,7 @@ final class PifFetcher {
         return Collections.emptyList();
     }
 
-    static JSONObject buildConfig(Device device) throws IOException {
+    static JSONObject buildConfig(Device device) throws IOException, JSONException {
         String metadata = readText(new URL(device.otaUrl), 4096);
         String fingerprint = findRequired(FINGERPRINT_PATTERN, metadata, "fingerprint");
         String securityPatch = findRequired(PATCH_PATTERN, metadata, "security patch");

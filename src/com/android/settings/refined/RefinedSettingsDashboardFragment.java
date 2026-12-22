@@ -204,9 +204,12 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
         Preference config = findPreference("refined_settings_pif_config");
         if (config != null) {
             String raw = secureValue(PIF_CONFIG);
-            config.setSummary(raw.isEmpty()
-                    ? R.string.refined_settings_no_config
-                    : getString(R.string.refined_settings_config_loaded, pifFingerprint(raw)));
+            if (raw.isEmpty()) {
+                config.setSummary(R.string.refined_settings_no_config);
+            } else {
+                config.setSummary(getString(R.string.refined_settings_config_loaded,
+                        pifFingerprint(raw)));
+            }
         }
         Preference keybox = findPreference("refined_settings_keybox_status");
         if (keybox != null) {
@@ -236,8 +239,11 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
         Preference targets = findPreference("refined_settings_trickystore_targets");
         if (targets != null) {
             String value = secureValue(TRICKY_TARGETS);
-            targets.setSummary(value.isEmpty()
-                    ? R.string.refined_settings_trickystore_targets_summary : value);
+            if (value.isEmpty()) {
+                targets.setSummary(R.string.refined_settings_trickystore_targets_summary);
+            } else {
+                targets.setSummary(value);
+            }
         }
         refreshSwitch("refined_settings_pif_build", "spoofBuild", true);
         refreshSwitch("refined_settings_pif_props", "spoofProps", true);
