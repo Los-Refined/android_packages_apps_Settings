@@ -77,7 +77,7 @@
     <string name="refined_settings_editor_hint">Cole a configuração aqui</string>
     <string name="refined_settings_import_error">Não foi possível ler o arquivo selecionado</string>
     <string name="refined_settings_reset_confirm_title">Redefinir configurações de integridade?</string>
-    <string name="refined_settings_reset_confirm_message">Isso remove os dados de PIF, TrickyStore e falsificação para jogos das configurações seguras. Os arquivos do usuário não são removidos.</string>
+    <string name="refined_settings_reset_confirm_message">Isso limpa o PIF, o Game Props e os patches, além de restaurar os destinos padrão do TrickyStore. A keybox fornecida pelo usuário e os switches de ativação são mantidos.</string>
     <string name="refined_settings_save">Salvar</string>
     <string name="refined_settings_development_category">Controles do desenvolvedor</string>
     <string name="refined_settings_hide_developer_options_title">Ocultar opções do desenvolvedor</string>
@@ -86,4 +86,20 @@
     <string name="refined_settings_hide_adb_summary">Desativar a depuração USB e o ADB sem fio enquanto esta opção estiver ativada</string>
     <string name="refined_settings_developer_options_title">Opções do desenvolvedor e ADB</string>
     <string name="refined_settings_developer_options_summary">Gerenciar as configurações reais de depuração do dispositivo</string>
+    <string name="refined_settings_pif_enabled_title">Ativar falsificação do Play Integrity</string>
+    <string name="refined_settings_pif_enabled_summary">Permitir que os serviços de integridade consumam a configuração do PIF</string>
+    <string name="refined_settings_trickystore_enabled_title">Ativar o TrickyStore</string>
+    <string name="refined_settings_trickystore_enabled_summary">Permitir que o TrickyStore use a keybox e a política de destinos configuradas</string>
+    <string name="refined_settings_keybox_revocation_title">Status de revogação</string>
+    <string name="refined_settings_keybox_not_checked">Ainda não verificado</string>
+    <string name="refined_settings_keybox_unchecked">Não verificado</string>
+    <string name="refined_settings_keybox_alerts_title">Alertas da keybox</string>
+    <string name="refined_settings_keybox_alerts_summary">Mostrar avisos para keyboxes revogadas, suspensas ou próximas do vencimento</string>
+    <string name="refined_settings_keybox_alert">Alerta da keybox: %1$s</string>
+    <string name="refined_settings_keybox_fetch_blocked">A keybox atual já é válida</string>
+    <string name="refined_settings_target_invalid">A lista de destinos contém pacote ou modo inválido</string>
+    <string name="refined_settings_auto_target_title">Destinar novos apps automaticamente</string>
+    <string name="refined_settings_auto_target_summary">Adicionar pacotes elegíveis recém-instalados à política de destinos do TrickyStore</string>
+    <string name="refined_settings_game_props_invalid">Game Props deve ser JSON com um objeto games e valores escalares</string>
+    <string name="refined_settings_patch_invalid">A configuração de patch do TrickyStore é inválida</string>
 </resources>

@@ -441,10 +441,12 @@ private fun RefinedActionRow(actions: List<RefinedAction>) {
 private fun RefinedPrimaryAction(
     text: String,
     icon: ImageVector,
+    enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
     Button(
         onClick = onClick,
+        enabled = enabled,
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp),
@@ -610,7 +612,8 @@ private fun RefinedHome(
 @Composable
 private fun RefinedPifPage(host: RefinedSettingsDashboardFragment, onBack: () -> Unit) {
     val hasConfig = host.hasPifConfigForUi()
-    val pifFlagItems = refinedPifFlagItems(host)
+    val pifEnabled = host.isPifEnabledForUi()
+    val pifFlagItems = refinedPifFlagItems(host, pifEnabled)
     var deleteConfirmation by remember { mutableStateOf(false) }
     var resetConfirmation by remember { mutableStateOf(false) }
     RefinedScreen {
@@ -621,10 +624,20 @@ private fun RefinedPifPage(host: RefinedSettingsDashboardFragment, onBack: () ->
             Icons.Rounded.Fingerprint,
         )
         Spacer(Modifier.size(16.dp))
+        RefinedGroup(stringResource(R.string.refined_settings_pif_category)) {
+            item {
+                RefinedSwitchRow(
+                    stringResource(R.string.refined_settings_pif_enabled_title),
+                    stringResource(R.string.refined_settings_pif_enabled_summary),
+                    checked = pifEnabled,
+                ) { host.setPifEnabledForUi(it) }
+            }
+        }
         RefinedPrimaryAction(
             stringResource(R.string.refined_settings_pif_fetch_title),
             Icons.Rounded.CloudDownload,
-            host::fetchPifForUi,
+            enabled = pifEnabled,
+            onClick = host::fetchPifForUi,
         )
         Spacer(Modifier.size(8.dp))
         RefinedActionRow(
@@ -632,6 +645,7 @@ private fun RefinedPifPage(host: RefinedSettingsDashboardFragment, onBack: () ->
                 RefinedAction(
                     stringResource(R.string.refined_settings_pif_import_title),
                     Icons.Rounded.FileOpen,
+                    enabled = pifEnabled,
                     onClick = host::startPifImportForUi,
                 ),
                 RefinedAction(
@@ -648,7 +662,7 @@ private fun RefinedPifPage(host: RefinedSettingsDashboardFragment, onBack: () ->
                     stringResource(R.string.refined_settings_pif_config_title),
                     host.getPifConfigSummaryForUi(),
                     Icons.Rounded.Policy,
-                    enabled = hasConfig,
+                    enabled = hasConfig && pifEnabled,
                     onClick = host::showPifConfigEditorForUi,
                 )
             }
@@ -689,12 +703,14 @@ private fun RefinedPifPage(host: RefinedSettingsDashboardFragment, onBack: () ->
 
 private fun refinedPifFlagItems(
     host: RefinedSettingsDashboardFragment,
+    enabled: Boolean,
 ): List<@Composable () -> Unit> = listOf(
     {
         RefinedSwitchRow(
             stringResource(R.string.refined_settings_pif_build_title),
             stringResource(R.string.refined_settings_pif_build_summary),
             host.getPifFlagForUi("spoofBuild", true),
+            enabled = enabled,
         ) { host.setPifFlagForUi("spoofBuild", it) }
     },
     {
@@ -702,6 +718,7 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_props_title),
             stringResource(R.string.refined_settings_pif_props_summary),
             host.getPifFlagForUi("spoofProps", true),
+            enabled = enabled,
         ) { host.setPifFlagForUi("spoofProps", it) }
     },
     {
@@ -709,6 +726,7 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_provider_title),
             stringResource(R.string.refined_settings_pif_provider_summary),
             host.getPifFlagForUi("spoofProvider", false),
+            enabled = enabled,
         ) { host.setPifFlagForUi("spoofProvider", it) }
     },
     {
@@ -716,6 +734,7 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_signature_title),
             stringResource(R.string.refined_settings_pif_signature_summary),
             host.getPifFlagForUi("spoofSignature", false),
+            enabled = enabled,
         ) { host.setPifFlagForUi("spoofSignature", it) }
     },
     {
@@ -723,6 +742,7 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_vending_build_title),
             stringResource(R.string.refined_settings_pif_vending_build_summary),
             host.getPifFlagForUi("spoofVendingBuild", true),
+            enabled = enabled,
         ) { host.setPifFlagForUi("spoofVendingBuild", it) }
     },
     {
@@ -730,6 +750,7 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_vending_sdk_title),
             stringResource(R.string.refined_settings_pif_vending_sdk_summary),
             host.getPifFlagForUi("spoofVendingSdk", false),
+            enabled = enabled,
         ) { host.setPifFlagForUi("spoofVendingSdk", it) }
     },
     {
@@ -737,6 +758,7 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_photos_title),
             stringResource(R.string.refined_settings_pif_photos_summary),
             host.getSecureFlagForUi("spoof_pif_photos", true),
+            enabled = enabled,
         ) { host.setSecureFlagForUi("spoof_pif_photos", it) }
     },
     {
@@ -744,6 +766,7 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_netflix_title),
             stringResource(R.string.refined_settings_pif_netflix_summary),
             host.getSecureFlagForUi("spoof_pif_netflix", false),
+            enabled = enabled,
         ) { host.setSecureFlagForUi("spoof_pif_netflix", it) }
     },
     {
@@ -751,6 +774,7 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_snapchat_title),
             stringResource(R.string.refined_settings_pif_snapchat_summary),
             host.getSecureFlagForUi("spoof_pif_snapchat", false),
+            enabled = enabled,
         ) { host.setSecureFlagForUi("spoof_pif_snapchat", it) }
     },
 )
@@ -761,6 +785,7 @@ private fun RefinedTrickyStorePage(
     onBack: () -> Unit,
 ) {
     val hasKeybox = host.hasKeyboxForUi()
+    val trickystoreEnabled = host.isTrickyStoreEnabledForUi()
     var deleteConfirmation by remember { mutableStateOf(false) }
     RefinedScreen {
         RefinedBack(onBack)
@@ -770,16 +795,27 @@ private fun RefinedTrickyStorePage(
             Icons.Rounded.VpnKey,
         )
         Spacer(Modifier.size(16.dp))
+        RefinedGroup(stringResource(R.string.refined_settings_trickystore_category)) {
+            item {
+                RefinedSwitchRow(
+                    stringResource(R.string.refined_settings_trickystore_enabled_title),
+                    stringResource(R.string.refined_settings_trickystore_enabled_summary),
+                    checked = trickystoreEnabled,
+                ) { host.setTrickyStoreEnabledForUi(it) }
+            }
+        }
         RefinedPrimaryAction(
             stringResource(R.string.refined_settings_keybox_import_title),
             Icons.Rounded.FileOpen,
-            host::startKeyboxImportForUi,
+            enabled = trickystoreEnabled,
+            onClick = host::startKeyboxImportForUi,
         )
         Spacer(Modifier.size(8.dp))
         RefinedNavRow(
             stringResource(R.string.refined_settings_keybox_fetch_title),
             stringResource(R.string.refined_settings_keybox_fetch_summary),
             Icons.Rounded.CloudDownload,
+            enabled = trickystoreEnabled && host.isKeyboxFetchAllowedForUi(),
             onClick = host::fetchKeyboxForUi,
         )
         Spacer(Modifier.size(8.dp))
@@ -788,7 +824,7 @@ private fun RefinedTrickyStorePage(
                 RefinedAction(
                     stringResource(R.string.refined_settings_keybox_check_title),
                     Icons.Rounded.Refresh,
-                    enabled = hasKeybox,
+                    enabled = hasKeybox && !host.isKeyboxCheckInProgressForUi(),
                     onClick = host::checkKeyboxForUi,
                 ),
                 RefinedAction(
@@ -812,6 +848,24 @@ private fun RefinedTrickyStorePage(
             }
             item {
                 RefinedNavRow(
+                    stringResource(R.string.refined_settings_keybox_revocation_title),
+                    host.getKeyboxRevocationStatusForUi(),
+                    Icons.Rounded.Security,
+                    enabled = hasKeybox && !host.isKeyboxCheckInProgressForUi(),
+                    onClick = host::checkKeyboxForUi,
+                    chip = host.getKeyboxRevocationChipForUi(),
+                    tone = RefinedTone.NEUTRAL,
+                )
+            }
+            item {
+                RefinedSwitchRow(
+                    stringResource(R.string.refined_settings_keybox_alerts_title),
+                    stringResource(R.string.refined_settings_keybox_alerts_summary),
+                    checked = host.areKeyboxAlertsEnabledForUi(),
+                ) { host.setKeyboxAlertsEnabledForUi(it) }
+            }
+            item {
+                RefinedNavRow(
                     stringResource(R.string.refined_settings_keybox_source_title),
                     host.getKeyboxSourceForUi(),
                     Icons.Rounded.Settings,
@@ -820,6 +874,13 @@ private fun RefinedTrickyStorePage(
             }
         }
         RefinedGroup(stringResource(R.string.refined_settings_trickystore_config_category)) {
+            item {
+                RefinedSwitchRow(
+                    stringResource(R.string.refined_settings_auto_target_title),
+                    stringResource(R.string.refined_settings_auto_target_summary),
+                    checked = host.isAutoTargetEnabledForUi(),
+                ) { host.setAutoTargetEnabledForUi(it) }
+            }
             item {
                 RefinedNavRow(
                     stringResource(R.string.refined_settings_trickystore_targets_title),
