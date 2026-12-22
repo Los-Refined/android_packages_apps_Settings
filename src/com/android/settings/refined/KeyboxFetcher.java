@@ -21,6 +21,7 @@ import android.security.trickystore.KeyBoxManager;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -130,8 +131,15 @@ final class KeyboxFetcher {
             if (result instanceof String && !((String) result).trim().isEmpty()) {
                 return ((String) result).trim();
             }
-        } catch (ReflectiveOperationException ignored) {
+        } catch (NoSuchMethodException ignored) {
             // Fall back to the XML path for an older framework checkout.
+        } catch (InvocationTargetException e) {
+            Throwable cause = e.getCause();
+            String message = cause == null ? null : cause.getMessage();
+            throw new IOException(message == null || message.trim().isEmpty()
+                    ? "Keybox extraction failed" : message, cause == null ? e : cause);
+        } catch (IllegalAccessException e) {
+            throw new IOException("Keybox extraction is unavailable", e);
         }
 
         String content = new String(capture, StandardCharsets.UTF_8).trim();
