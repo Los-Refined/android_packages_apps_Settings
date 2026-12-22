@@ -37,7 +37,7 @@
     <string name="refined_settings_keybox_fetch_summary">Yapılandırılmış HTTPS anahtar kutusu kaynağını indir ve doğrula</string>
     <string name="refined_settings_keybox_source_title">Anahtar kutusu kaynağı</string>
     <string name="refined_settings_keybox_source_summary">Varsayılan: %1$s</string>
-    <string name="refined_settings_keybox_source_hint">HTTPS keybox.xml URL'si veya varsayılan için boş bırak</string>
+    <string name="refined_settings_keybox_source_hint">HTTPS keybox.xml URL\'si veya varsayılan için boş bırak</string>
     <string name="refined_settings_keybox_fetching">Anahtar kutusu indiriliyor…</string>
     <string name="refined_settings_keybox_fetched">Anahtar kutusu indirildi ve doğrulandı</string>
     <string name="refined_settings_keybox_fetch_invalid_title">Anahtar kutusu kabul edilmedi</string>

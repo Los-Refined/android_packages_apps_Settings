@@ -22,10 +22,10 @@
     <string name="refined_settings_pif_provider_summary">Use only for diagnostics; it can bypass keybox attestation</string>
     <string name="refined_settings_pif_signature_title">Spoof ROM signature</string>
     <string name="refined_settings_pif_signature_summary">Expose a stock platform signature to the target process</string>
-    <string name="refined_settings_pif_vending_build_title">Play Store'i koopia loomine</string>
-    <string name="refined_settings_pif_vending_build_summary">Konfigureeritud koosteversiooni profiili rakendamine Google Play Store'ile</string>
-    <string name="refined_settings_pif_vending_sdk_title">Play Store'i SDK koopia loomine</string>
-    <string name="refined_settings_pif_vending_sdk_summary">Konfigureeritud SDK taseme rakendamine Google Play Store'ile</string>
+    <string name="refined_settings_pif_vending_build_title">Play Store\'i koopia loomine</string>
+    <string name="refined_settings_pif_vending_build_summary">Konfigureeritud koosteversiooni profiili rakendamine Google Play Store\'ile</string>
+    <string name="refined_settings_pif_vending_sdk_title">Play Store\'i SDK koopia loomine</string>
+    <string name="refined_settings_pif_vending_sdk_summary">Konfigureeritud SDK taseme rakendamine Google Play Store\'ile</string>
     <string name="refined_settings_pif_photos_title">Google Fotode koopia loomine</string>
     <string name="refined_settings_pif_photos_summary">Konfigureeritud Pixel profiili rakendamine Google Fotodele</string>
     <string name="refined_settings_pif_netflix_title">Netflix koopia loomine</string>

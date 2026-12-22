@@ -69,7 +69,7 @@
     <string name="refined_settings_config_loaded">Канфігурацыя загружана: %1$s</string>
     <string name="refined_settings_keybox_loaded">Кейбокс загружаны (%1$d байтаў)</string>
     <string name="refined_settings_keybox_missing">Кейбокс не загружаны</string>
-    <string name="refined_settings_keybox_invalid">Выбраны файл не з'яўляецца распазнавальным кейбоксам XML</string>
+    <string name="refined_settings_keybox_invalid">Выбраны файл не з\'яўляецца распазнавальным кейбоксам XML</string>
     <string name="refined_settings_saved">Захавана</string>
     <string name="refined_settings_removed">Выдалена</string>
     <string name="refined_settings_editor_hint">Устаўце канфігурацыю тут</string>

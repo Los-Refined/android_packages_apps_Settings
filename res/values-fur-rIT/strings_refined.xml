@@ -19,7 +19,7 @@
     <string name="refined_settings_pif_props_title">Falsifica le proprietà di sistema</string>
     <string name="refined_settings_pif_props_summary">Applica le proprietà configurate solo ai processi di destinazione</string>
     <string name="refined_settings_pif_provider_title">Falsifica il provider del keystore</string>
-    <string name="refined_settings_pif_provider_summary">Utilizza solo per la diagnostica; può bypassare l'attestazione del keybox</string>
+    <string name="refined_settings_pif_provider_summary">Utilizza solo per la diagnostica; può bypassare l\'attestazione del keybox</string>
     <string name="refined_settings_pif_signature_title">Falsifica la firma di ROM</string>
     <string name="refined_settings_pif_signature_summary">Espone una firma della piattaforma stock al processo di destinazione</string>
     <string name="refined_settings_pif_vending_build_title">Spoof Play Store build</string>
