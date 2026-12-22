@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The Los-Refined Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/refined_settings_title">
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="refined_settings_top_intro"
+        android:title="@string/refined_settings_title"
+        android:summary="@string/refined_settings_summary"
+        settings:searchable="false" />
+
+    <PreferenceCategory
+        android:key="refined_settings_integrity_category"
+        android:title="@string/refined_settings_integrity_category">
+        <Preference
+            android:key="refined_settings_pif_config"
+            android:icon="@drawable/ic_settings_security_filled"
+            android:title="@string/refined_settings_pif_config_title"
+            android:summary="@string/refined_settings_pif_config_summary" />
+        <Preference
+            android:key="refined_settings_pif_import"
+            android:icon="@drawable/ic_settings_backup"
+            android:title="@string/refined_settings_pif_import_title"
+            android:summary="@string/refined_settings_pif_import_summary" />
+        <Preference
+            android:key="refined_settings_pif_fetch"
+            android:icon="@drawable/ic_download_for_offline"
+            android:title="@string/refined_settings_pif_fetch_title"
+            android:summary="@string/refined_settings_pif_fetch_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="refined_settings_pif_category"
+        android:title="@string/refined_settings_pif_category">
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="refined_settings_pif_build"
+            android:icon="@drawable/ic_settings_security_filled"
+            android:title="@string/refined_settings_pif_build_title"
+            android:summary="@string/refined_settings_pif_build_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="refined_settings_pif_props"
+            android:title="@string/refined_settings_pif_props_title"
+            android:summary="@string/refined_settings_pif_props_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="refined_settings_pif_provider"
+            android:title="@string/refined_settings_pif_provider_title"
+            android:summary="@string/refined_settings_pif_provider_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="refined_settings_pif_signature"
+            android:title="@string/refined_settings_pif_signature_title"
+            android:summary="@string/refined_settings_pif_signature_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="refined_settings_pif_vending_build"
+            android:title="@string/refined_settings_pif_vending_build_title"
+            android:summary="@string/refined_settings_pif_vending_build_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="refined_settings_pif_vending_sdk"
+            android:title="@string/refined_settings_pif_vending_sdk_title"
+            android:summary="@string/refined_settings_pif_vending_sdk_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="refined_settings_pif_photos"
+            android:title="@string/refined_settings_pif_photos_title"
+            android:summary="@string/refined_settings_pif_photos_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="refined_settings_pif_netflix"
+            android:title="@string/refined_settings_pif_netflix_title"
+            android:summary="@string/refined_settings_pif_netflix_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="refined_settings_pif_snapchat"
+            android:title="@string/refined_settings_pif_snapchat_title"
+            android:summary="@string/refined_settings_pif_snapchat_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="refined_settings_trickystore_category"
+        android:title="@string/refined_settings_trickystore_category">
+        <Preference
+            android:key="refined_settings_keybox_fetch"
+            android:icon="@drawable/ic_download_for_offline"
+            android:title="@string/refined_settings_keybox_fetch_title"
+            android:summary="@string/refined_settings_keybox_fetch_summary" />
+        <Preference
+            android:key="refined_settings_keybox_source"
+            android:icon="@drawable/ic_vpn_key"
+            android:title="@string/refined_settings_keybox_source_title"
+            android:summary="@string/refined_settings_keybox_source_summary" />
+        <Preference
+            android:key="refined_settings_keybox_import"
+            android:icon="@drawable/ic_settings_backup"
+            android:title="@string/refined_settings_keybox_import_title"
+            android:summary="@string/refined_settings_keybox_import_summary" />
+        <com.android.settingslib.widget.CardPreference
+            android:key="refined_settings_keybox_status"
+            android:icon="@drawable/ic_vpn_key"
+            android:title="@string/refined_settings_keybox_status_title"
+            android:gravity="top"
+            android:selectable="false" />
+        <Preference
+            android:key="refined_settings_keybox_check"
+            android:icon="@drawable/ic_security_lock_24dp"
+            android:title="@string/refined_settings_keybox_check_title"
+            android:summary="@string/refined_settings_keybox_check_summary" />
+        <Preference
+            android:key="refined_settings_keybox_delete"
+            android:icon="@drawable/ic_settings_delete"
+            android:title="@string/refined_settings_keybox_delete_title"
+            android:summary="@string/refined_settings_keybox_delete_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="refined_settings_trickystore_config_category"
+        android:title="@string/refined_settings_trickystore_config_category">
+        <Preference
+            android:key="refined_settings_trickystore_targets"
+            android:title="@string/refined_settings_trickystore_targets_title"
+            android:summary="@string/refined_settings_trickystore_targets_summary" />
+        <Preference
+            android:key="refined_settings_trickystore_patch"
+            android:title="@string/refined_settings_trickystore_patch_title"
+            android:summary="@string/refined_settings_trickystore_patch_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="refined_settings_spoofing_category"
+        android:title="@string/refined_settings_spoofing_category">
+        <Preference
+            android:key="refined_settings_game_props"
+            android:title="@string/refined_settings_game_props_title"
+            android:summary="@string/refined_settings_game_props_summary" />
+        <Preference
+            android:key="refined_settings_reset"
+            android:title="@string/refined_settings_reset_title"
+            android:summary="@string/refined_settings_reset_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="refined_settings_development_category"
+        android:title="@string/refined_settings_development_category">
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="refined_settings_hide_developer_options"
+            android:icon="@drawable/ic_settings_development"
+            android:title="@string/refined_settings_hide_developer_options_title"
+            android:summary="@string/refined_settings_hide_developer_options_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="refined_settings_hide_adb"
+            android:icon="@drawable/ic_usb"
+            android:title="@string/refined_settings_hide_adb_title"
+            android:summary="@string/refined_settings_hide_adb_summary" />
+        <Preference
+            android:key="refined_settings_developer_options"
+            android:icon="@drawable/ic_settings_development"
+            android:fragment="com.android.settings.development.DevelopmentSettingsDashboardFragment"
+            android:title="@string/refined_settings_developer_options_title"
+            android:summary="@string/refined_settings_developer_options_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>

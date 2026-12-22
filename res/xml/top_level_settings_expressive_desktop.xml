@@ -52,6 +52,15 @@
             settings:controller="com.android.settings.connecteddevice.TopLevelConnectedDevicesPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.refined.RefinedSettingsDashboardFragment"
+            android:icon="@drawable/ic_homepage_refined"
+            android:key="top_level_refined_settings"
+            android:order="-9"
+            android:title="@string/refined_settings_title"
+            android:summary="@string/refined_settings_summary"
+            settings:highlightableMenuKey="@string/menu_key_refined_settings"/>
+
+        <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.device.DeviceDashboardFragment"
             android:icon="@drawable/ic_homepage_device"
             android:key="top_level_device_desktop"
