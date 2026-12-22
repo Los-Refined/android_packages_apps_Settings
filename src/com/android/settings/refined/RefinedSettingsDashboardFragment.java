@@ -26,16 +26,16 @@ import android.security.trickystore.KeyBoxManager;
 import android.text.InputType;
 import android.util.Base64;
 import android.view.Gravity;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.preference.Preference;
 import androidx.preference.SwitchPreferenceCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
@@ -122,9 +122,21 @@ public class RefinedSettingsDashboardFragment extends DashboardFragment {
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-            android.os.Bundle savedInstanceState) {
-        return RefinedSettingsComposeKt.createRefinedSettingsView(requireContext(), this);
+    public void onViewCreated(View view, android.os.Bundle savedInstanceState) {
+        // DashboardFragment is a PreferenceFragmentCompat and needs its standard RecyclerView
+        // to be initialized before the custom Compose surface is attached. Returning a bare
+        // ComposeView from onCreateView skips that contract and crashes in bindPreferences().
+        super.onViewCreated(view, savedInstanceState);
+
+        final FrameLayout listContainer = view.findViewById(android.R.id.list_container);
+        final RecyclerView preferenceList = getListView();
+        if (preferenceList != null) {
+            preferenceList.setVisibility(View.GONE);
+        }
+        final View refinedView = RefinedSettingsComposeKt.createRefinedSettingsView(
+                requireContext(), this);
+        listContainer.addView(refinedView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
     }
 
     @Override
