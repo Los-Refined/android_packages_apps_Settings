@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integrity, spoofing and Refined ROM controls</string>
     <string name="refined_settings_integrity_category">Device integrity</string>
     <string name="refined_settings_pif_config_title">Play Integrity Fix configuration</string>
+    <string name="refined_settings_pif_category">Izilawuli ze-Play Integrity</string>
     <string name="refined_settings_pif_config_summary">No configuration loaded</string>
     <string name="refined_settings_pif_import_title">Import PIF configuration</string>
     <string name="refined_settings_pif_import_summary">Load a JSON or property-format configuration</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Ukukhohlisa i-Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Sebenzisa iphrofayili yokuhambisana ku-Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">Ukucushwa kwe-TrickyStore</string>
     <string name="refined_settings_keybox_fetch_title">Thola i-keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Dawuniloda futhi uqinisekise umthombo we-keybox we-HTTPS ohleliwe</string>
     <string name="refined_settings_keybox_source_title">Umthombo we-keybox</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">Lokhu kukhulula idatha ye-PIF, i-TrickyStore nedatha yokukhohlisa yomdlalo kumasethingi aphephile. Ayisusi amafayela omsebenzisi.</string>
     <string name="refined_settings_save">Gcina</string>
     <string name="refined_settings_development_category">Izilawuli zonjiniyela</string>
+    <string name="refined_settings_hide_developer_options_title">Fihla izinketho zonjiniyela</string>
+    <string name="refined_settings_hide_developer_options_summary">Susa izinketho zonjiniyela kumenyu eyinhloko Yezilungiselelo bese ukhubaza izilawuli zazo</string>
+    <string name="refined_settings_hide_adb_title">Fihla ukulungisa iphutha nge-USB nangokungenantambo</string>
+    <string name="refined_settings_hide_adb_summary">Khubaza ukulungisa iphutha nge-USB ne-ADB engenantambo ngenkathi le nkinobho ivuliwe</string>
     <string name="refined_settings_developer_options_title">Izinketho zonjiniyela ne-ADB</string>
     <string name="refined_settings_developer_options_summary">Lawula amasethingi wokulungisa amaphutha wangempela wedivayisi</string>
 </resources>

@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">သမာဓိ၊ လိမ်လည်မှုနှင့် တိုးတက်ပြောင်းလဲထားသော ROM ထိန်းချုပ်မှုများ</string>
     <string name="refined_settings_integrity_category">စက်ပစ္စည်း သမာဓိ</string>
     <string name="refined_settings_pif_config_title">Play Integrity ပြင်ဆင်မှု စီစဉ်သတ်မှတ်ချက်</string>
+    <string name="refined_settings_pif_category">PIF (Play Integrity) ထိန်းချုပ်မှုများ</string>
     <string name="refined_settings_pif_config_summary">စီစဉ်သတ်မှတ်ချက် မည်သည့်ခုကိုမှ မ ஏற்றထားပါ</string>
     <string name="refined_settings_pif_import_title">PIF စီစဉ်သတ်မှတ်ချက်ကို တင်သွင်းပါ</string>
     <string name="refined_settings_pif_import_summary">JSON သို့မဟုတ် ဂုဏ်သတ္တိ-ပုံစံ စီစဉ်သတ်မှတ်ချက်ကို တင်ပါ</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore ဖွဲ့စည်းပုံ</string>
     <string name="refined_settings_keybox_fetch_title">Fetch keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Download and validate the configured HTTPS keybox source</string>
     <string name="refined_settings_keybox_source_title">Keybox source</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">၎င်းက PIF၊ TrickyStore နှင့် ဂိမ်းအတုအယောင်ဖန်တီးမှု ဒေတာများကို လုံခြုံသောဆက်တင်များမှ ဖယ်ရှားပေးပါသည်။ ၎င်းသည် အသုံးပြုသူဖိုင်များကို ဖယ်ရှားမည်မဟုတ်ပါ။</string>
     <string name="refined_settings_save">သိမ်းဆည်းပါ</string>
     <string name="refined_settings_development_category">တီထွင်သူထိန်းချုပ်မှုများ</string>
+    <string name="refined_settings_hide_developer_options_title">တီထွင်သူ ရွေးချယ်စရာများကို ဖျောက်ရန်</string>
+    <string name="refined_settings_hide_developer_options_summary">ဆက်တင်များ၏ အဓိကမီနူးမှ တီထွင်သူ ရွေးချယ်စရာများကို ဖယ်ရှားပြီး ၎င်းတို့၏ ထိန်းချုပ်မှုများကို ပိတ်ရန်</string>
+    <string name="refined_settings_hide_adb_title">USB နှင့် ကြိုးမဲ့ အမှားရှာဖွေခြင်းကို ဖျောက်ရန်</string>
+    <string name="refined_settings_hide_adb_summary">ဤခလုတ်ဖွင့်ထားစဉ် USB အမှားရှာဖွေခြင်းနှင့် ကြိုးမဲ့ ADB ကို ပိတ်ရန်</string>
     <string name="refined_settings_developer_options_title">တီထွင်သူရွေးချယ်မှုများနှင့် ADB</string>
     <string name="refined_settings_developer_options_summary">စက်၏ လက်ရှိအမှားရှာပြင်ဆင်မှု ဆက်တင်များကို စီမံခန့်ခွဲပါ</string>
 </resources>

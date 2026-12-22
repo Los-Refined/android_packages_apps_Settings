@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Элементы кіравання для распрацоўнікаў</string>
     <string name="refined_settings_developer_options_title">Параметры для распрацоўнікаў і ADB</string>
     <string name="refined_settings_developer_options_summary">Кіраваць бягучымі наладамі адладкі прылады</string>
+    <string name="refined_settings_pif_category">Кіраванне Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Канфігурацыя TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Схаваць параметры распрацоўніка</string>
+    <string name="refined_settings_hide_developer_options_summary">Выдаліць параметры распрацоўніка з галоўнага меню налад і адключыць іх элементы кіравання</string>
+    <string name="refined_settings_hide_adb_title">Схаваць адладку праз USB і бесправадную адладку</string>
+    <string name="refined_settings_hide_adb_summary">Адключаць адладку праз USB і бесправадны ADB, пакуль гэты пераключальнік уключаны</string>
 </resources>

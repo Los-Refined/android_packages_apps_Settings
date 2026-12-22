@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Rialuithe forbróra</string>
     <string name="refined_settings_developer_options_title">Roghanna forbróra agus ADB</string>
     <string name="refined_settings_developer_options_summary">Bainistigh fíorsocruithe dífhabhtaithe an ghléis</string>
+    <string name="refined_settings_pif_category">Rialuithe Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Cumraíocht TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Roghanna forbróra a cheilt</string>
+    <string name="refined_settings_hide_developer_options_summary">Bain na roghanna forbróra den phríomhroghchlár Socruithe agus díchumasaigh a rialuithe</string>
+    <string name="refined_settings_hide_adb_title">Dífhabhtú USB agus gan sreang a cheilt</string>
+    <string name="refined_settings_hide_adb_summary">Díchumasaigh dífhabhtú USB agus ADB gan sreang fad atá an rogha seo cumasaithe</string>
 </resources>

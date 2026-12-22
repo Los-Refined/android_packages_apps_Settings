@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Controles para desarrolladores</string>
     <string name="refined_settings_developer_options_title">Opciones para desarrolladores y ADB</string>
     <string name="refined_settings_developer_options_summary">Gestionar la configuración de depuración actual del dispositivo</string>
+    <string name="refined_settings_pif_category">Play Integrity kontrolak</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore konfigurazioa</string>
+    <string name="refined_settings_hide_developer_options_title">Garatzaile-aukerak ezkutatu</string>
+    <string name="refined_settings_hide_developer_options_summary">Kendu garatzaile-aukerak Ezarpenen menu nagusitik eta desgaitu haien kontrolak</string>
+    <string name="refined_settings_hide_adb_title">USB bidezko eta haririk gabeko arazketa ezkutatu</string>
+    <string name="refined_settings_hide_adb_summary">Desgaitu USB bidezko arazketa eta hari gabeko ADB etengailu hau aktibatuta dagoen bitartean</string>
 </resources>

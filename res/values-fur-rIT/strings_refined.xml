@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Controi di Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Configurazion di TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Nascudi lis opzions pal svilupadôr</string>
+    <string name="refined_settings_hide_developer_options_summary">Gjave lis opzions pal svilupadôr dal menù principâl des Impostazions e disative i lôr controis</string>
+    <string name="refined_settings_hide_adb_title">Nascudi il debug USB e cence fîl</string>
+    <string name="refined_settings_hide_adb_summary">Disative il debug USB e l’ADB cence fîl fin che cheste opzion e je ative</string>
 </resources>

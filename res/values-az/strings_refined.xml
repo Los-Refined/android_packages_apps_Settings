@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Tərtibatçı nəzarətləri</string>
     <string name="refined_settings_developer_options_title">Tərtibatçı seçimləri və ADB</string>
     <string name="refined_settings_developer_options_summary">Cihazın faktiki baq tapma parametrlərini idarə edin</string>
+    <string name="refined_settings_pif_category">Play Integrity nəzarətləri</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore konfiqurasiyası</string>
+    <string name="refined_settings_hide_developer_options_title">Tərtibatçı seçimlərini gizlət</string>
+    <string name="refined_settings_hide_developer_options_summary">Tərtibatçı seçimlərini əsas Parametrlər menyusundan silin və onların idarəetmə elementlərini deaktiv edin</string>
+    <string name="refined_settings_hide_adb_title">USB və simsiz sazlamanı gizlət</string>
+    <string name="refined_settings_hide_adb_summary">Bu keçid aktiv olduqda USB sazlamasını və simsiz ADB-ni deaktiv edin</string>
 </resources>

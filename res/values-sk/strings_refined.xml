@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integrita, spoofing a vylepšené ovládacie prvky ROM</string>
     <string name="refined_settings_integrity_category">Integrita zariadenia</string>
     <string name="refined_settings_pif_config_title">Play Integrity Opraviť konfiguráciu</string>
+    <string name="refined_settings_pif_category">Ovládanie Play Integrity</string>
     <string name="refined_settings_pif_config_summary">Nie je načítaná žiadna konfigurácia</string>
     <string name="refined_settings_pif_import_title">Importovať konfiguráciu PIF</string>
     <string name="refined_settings_pif_import_summary">Načítať konfiguráciu JSON alebo konfiguráciu vo formáte vlastností</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">Konfigurácia TrickyStore</string>
     <string name="refined_settings_keybox_fetch_title">Fetch keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Download and validate the configured HTTPS keybox source</string>
     <string name="refined_settings_keybox_source_title">Keybox source</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">Uložiť</string>
     <string name="refined_settings_development_category">Ovládacie prvky pre vývojárov</string>
+    <string name="refined_settings_hide_developer_options_title">Skryť možnosti pre vývojárov</string>
+    <string name="refined_settings_hide_developer_options_summary">Odstrániť možnosti pre vývojárov z hlavnej ponuky Nastavení a deaktivovať ich ovládacie prvky</string>
+    <string name="refined_settings_hide_adb_title">Skryť ladenie cez USB a bezdrôtové ladenie</string>
+    <string name="refined_settings_hide_adb_summary">Deaktivovať ladenie cez USB a bezdrôtové ADB, keď je tento prepínač zapnutý</string>
     <string name="refined_settings_developer_options_title">Možnosti pre vývojárov a ADB</string>
     <string name="refined_settings_developer_options_summary">Spravovať aktuálne nastavenia ladenia zariadenia</string>
 </resources>

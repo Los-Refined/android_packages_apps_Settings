@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Celovitost, lažno predstavljanje in izboljšani nadzori ROM</string>
     <string name="refined_settings_integrity_category">Celovitost naprave</string>
     <string name="refined_settings_pif_config_title">Konfiguracija popravka Play Integrity</string>
+    <string name="refined_settings_pif_category">Nadzor za Play Integrity</string>
     <string name="refined_settings_pif_config_summary">Nobena konfiguracija ni naložena</string>
     <string name="refined_settings_pif_import_title">Uvoz konfiguracije PIF</string>
     <string name="refined_settings_pif_import_summary">Naložite konfiguracijo JSON ali konfiguracijo v obliki lastnosti</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">Konfiguracija TrickyStore</string>
     <string name="refined_settings_keybox_fetch_title">Pridobi ključavnico</string>
     <string name="refined_settings_keybox_fetch_summary">Prenesi in potrdi konfiguriran vir ključavnice HTTPS</string>
     <string name="refined_settings_keybox_source_title">Vir ključavnice</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">Skrij možnosti za razvijalce</string>
+    <string name="refined_settings_hide_developer_options_summary">Odstrani možnosti za razvijalce iz glavnega menija nastavitev in onemogoči njihove kontrolnike</string>
+    <string name="refined_settings_hide_adb_title">Skrij odpravljanje napak prek USB-ja in brezžično</string>
+    <string name="refined_settings_hide_adb_summary">Onemogoči odpravljanje napak prek USB-ja in brezžični ADB, ko je ta preklop vklopljen</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

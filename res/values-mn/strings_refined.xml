@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integrity, spoofing and Refined ROM controls</string>
     <string name="refined_settings_integrity_category">Device integrity</string>
     <string name="refined_settings_pif_config_title">Play Integrity Fix configuration</string>
+    <string name="refined_settings_pif_category">PIF (Play Integrity)-ийн удирдлага</string>
     <string name="refined_settings_pif_config_summary">No configuration loaded</string>
     <string name="refined_settings_pif_import_title">Import PIF configuration</string>
     <string name="refined_settings_pif_import_summary">Load a JSON or property-format configuration</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore-ийн тохиргоо</string>
     <string name="refined_settings_keybox_fetch_title">Fetch keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Download and validate the configured HTTPS keybox source</string>
     <string name="refined_settings_keybox_source_title">Keybox source</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">Хөгжүүлэгчийн сонголтуудыг нуух</string>
+    <string name="refined_settings_hide_developer_options_summary">Хөгжүүлэгчийн сонголтуудыг Тохиргооны үндсэн цэснээс хасаж, тэдгээрийн удирдлагыг идэвхгүй болгох</string>
+    <string name="refined_settings_hide_adb_title">USB болон утасгүй дибаг хийхийг нуух</string>
+    <string name="refined_settings_hide_adb_summary">Энэ сэлгүүр идэвхтэй байх үед USB дибаг хийх болон утасгүй ADB-г идэвхгүй болгох</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

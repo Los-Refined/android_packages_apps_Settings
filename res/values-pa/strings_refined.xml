@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integrity, spoofing and Refined ROM controls</string>
     <string name="refined_settings_integrity_category">Device integrity</string>
     <string name="refined_settings_pif_config_title">Play Integrity Fix configuration</string>
+    <string name="refined_settings_pif_category">PIF (Play Integrity) ਕੰਟਰੋਲ</string>
     <string name="refined_settings_pif_config_summary">No configuration loaded</string>
     <string name="refined_settings_pif_import_title">Import PIF configuration</string>
     <string name="refined_settings_pif_import_summary">Load a JSON or property-format configuration</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Snapchat ਨੂੰ ਸਪੂਫ ਕਰੋ</string>
     <string name="refined_settings_pif_snapchat_summary">ਕੰਪੈਟਬਿਲਿਟੀ ਪ੍ਰੋਫਾਈਲ ਨੂੰ Snapchat \'ਤੇ ਲਾਗੂ ਕਰੋ</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore ਕਨਫਿਗਰੇਸ਼ਨ</string>
     <string name="refined_settings_keybox_fetch_title">ਕੀਬਾਕਸ ਪ੍ਰਾਪਤ ਕਰੋ</string>
     <string name="refined_settings_keybox_fetch_summary">ਕੌਨਫਿਗਰ ਕੀਤੇ ਗਏ HTTPS ਕੀਬਾਕਸ ਸਰੋਤ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਪ੍ਰਮਾਣਿਤ ਕਰੋ</string>
     <string name="refined_settings_keybox_source_title">ਕੀਬਾਕਸ ਸਰੋਤ</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">ਇਹ ਸੁਰੱਖਿਅਤ ਸੈਟਿੰਗਾਂ ਤੋਂ PIF, TrickyStore ਅਤੇ ਗੇਮ ਸਪੂਫਿੰਗ ਡੇਟਾ ਨੂੰ ਹਟਾ ਦਿੰਦਾ ਹੈ। ਇਹ ਉਪਭੋਗਤਾ ਫਾਈਲਾਂ ਨੂੰ ਹਟਾਉਂਦਾ ਨਹੀਂ ਹੈ।</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">ਡਿਵੈਲਪਰ ਵਿਕਲਪ ਲੁਕਾਓ</string>
+    <string name="refined_settings_hide_developer_options_summary">ਸੈਟਿੰਗਾਂ ਦੇ ਮੁੱਖ ਮੀਨੂ ਤੋਂ ਡਿਵੈਲਪਰ ਵਿਕਲਪ ਹਟਾਓ ਅਤੇ ਉਹਨਾਂ ਦੇ ਕੰਟਰੋਲ ਅਸਮਰੱਥ ਕਰੋ</string>
+    <string name="refined_settings_hide_adb_title">USB ਅਤੇ ਵਾਇਰਲੈੱਸ ਡੀਬੱਗਿੰਗ ਲੁਕਾਓ</string>
+    <string name="refined_settings_hide_adb_summary">ਇਹ ਟੌਗਲ ਚਾਲੂ ਹੋਣ ਤੱਕ USB ਡੀਬੱਗਿੰਗ ਅਤੇ ਵਾਇਰਲੈੱਸ ADB ਨੂੰ ਅਸਮਰੱਥ ਕਰੋ</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

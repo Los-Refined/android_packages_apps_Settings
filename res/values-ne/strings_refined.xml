@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">इंटीग्रिटी, स्पूफ़िंग और रिफ़ाइन किए गए ROM कंट्रोल</string>
     <string name="refined_settings_integrity_category">डिवाइस की इंटीग्रिटी</string>
     <string name="refined_settings_pif_config_title">Play Integrity फ़िक्स कॉन्फ़िगरेशन</string>
+    <string name="refined_settings_pif_category">PIF (Play Integrity) नियन्त्रणहरू</string>
     <string name="refined_settings_pif_config_summary">कोई कॉन्फ़िगरेशन लोड नहीं की गई</string>
     <string name="refined_settings_pif_import_title">PIF कॉन्फ़िगरेशन इंपोर्ट करें</string>
     <string name="refined_settings_pif_import_summary">JSON या प्रॉपर्टी-फ़ॉर्मेट कॉन्फ़िगरेशन लोड करें</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore कन्फिगरेसन</string>
     <string name="refined_settings_keybox_fetch_title">Fetch keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Download and validate the configured HTTPS keybox source</string>
     <string name="refined_settings_keybox_source_title">Keybox source</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">यह सुरक्षित सेटिंग्स से PIF, TrickyStore और गेम स्पूफ़िंग डेटा को हटा देता है। यह यूज़र फ़ाइलें हटाता नहीं है।</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">डेभलपर विकल्पहरू लुकाउनुहोस्</string>
+    <string name="refined_settings_hide_developer_options_summary">सेटिङको मुख्य मेनुबाट डेभलपर विकल्पहरू हटाएर तिनका नियन्त्रणहरू असक्षम पार्नुहोस्</string>
+    <string name="refined_settings_hide_adb_title">USB र वायरलेस डिबगिङ लुकाउनुहोस्</string>
+    <string name="refined_settings_hide_adb_summary">यो टगल सक्षम हुँदा USB डिबगिङ र वायरलेस ADB असक्षम पार्नुहोस्</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

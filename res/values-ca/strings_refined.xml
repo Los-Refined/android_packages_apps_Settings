@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Controls de Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Configuració de TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Amaga les opcions de desenvolupador</string>
+    <string name="refined_settings_hide_developer_options_summary">Suprimeix les opcions de desenvolupador del menú principal de Configuració i desactiva els seus controls</string>
+    <string name="refined_settings_hide_adb_title">Amaga la depuració USB i sense fil</string>
+    <string name="refined_settings_hide_adb_summary">Desactiva la depuració USB i l’ADB sense fil mentre aquesta opció estigui activada</string>
 </resources>

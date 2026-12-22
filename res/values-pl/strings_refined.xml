@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integrity, spoofing and Refined ROM controls</string>
     <string name="refined_settings_integrity_category">Device integrity</string>
     <string name="refined_settings_pif_config_title">Play Integrity Fix configuration</string>
+    <string name="refined_settings_pif_category">Sterowanie PIF (Play Integrity)</string>
     <string name="refined_settings_pif_config_summary">No configuration loaded</string>
     <string name="refined_settings_pif_import_title">Import PIF configuration</string>
     <string name="refined_settings_pif_import_summary">Load a JSON or property-format configuration</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">Konfiguracja TrickyStore</string>
     <string name="refined_settings_keybox_fetch_title">Fetch keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Download and validate the configured HTTPS keybox source</string>
     <string name="refined_settings_keybox_source_title">Keybox source</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">Spowoduje to usunięcie danych PIF, TrickyStore i danych dotyczących podszywania się pod gry z ustawień zabezpieczeń. Nie usuwa to plików użytkownika.</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">Ukryj opcje programisty</string>
+    <string name="refined_settings_hide_developer_options_summary">Usuń opcje programisty z głównego menu Ustawień i wyłącz ich elementy sterujące</string>
+    <string name="refined_settings_hide_adb_title">Ukryj debugowanie USB i bezprzewodowe</string>
+    <string name="refined_settings_hide_adb_summary">Wyłącz debugowanie USB i bezprzewodowe ADB, gdy ten przełącznik jest włączony</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

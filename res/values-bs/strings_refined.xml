@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Kontrole za Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore konfiguracija</string>
+    <string name="refined_settings_hide_developer_options_title">Sakrij opcije za programere</string>
+    <string name="refined_settings_hide_developer_options_summary">Ukloni opcije za programere iz glavnog menija Postavki i onemogući njihove kontrole</string>
+    <string name="refined_settings_hide_adb_title">Sakrij USB i bežično otklanjanje grešaka</string>
+    <string name="refined_settings_hide_adb_summary">Onemogući USB otklanjanje grešaka i bežični ADB dok je ovaj prekidač uključen</string>
 </resources>

@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Rheolyddion Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Cyfluniad TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Cuddio opsiynau datblygwr</string>
+    <string name="refined_settings_hide_developer_options_summary">Tynnu opsiynau datblygwr o brif ddewislen Gosodiadau ac analluogi ei reolyddion</string>
+    <string name="refined_settings_hide_adb_title">Cuddio dadfygio USB a diwifr</string>
+    <string name="refined_settings_hide_adb_summary">Analluogi dadfygio USB ac ADB diwifr tra bod y togl hwn wedi’i alluogi</string>
 </resources>

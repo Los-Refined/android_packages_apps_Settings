@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Controles para desarrolladores</string>
     <string name="refined_settings_developer_options_title">Opciones para desarrolladores y ADB</string>
     <string name="refined_settings_developer_options_summary">Gestionar la configuración de depuración actual del dispositivo</string>
+    <string name="refined_settings_pif_category">Controles de Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Configuración de TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Ocultar las opciones para desarrolladores</string>
+    <string name="refined_settings_hide_developer_options_summary">Quitar las opciones para desarrolladores del menú principal de Ajustes y desactivar sus controles</string>
+    <string name="refined_settings_hide_adb_title">Ocultar la depuración por USB y la inalámbrica</string>
+    <string name="refined_settings_hide_adb_summary">Desactivar la depuración USB y el ADB inalámbrico mientras este interruptor esté activado</string>
 </resources>

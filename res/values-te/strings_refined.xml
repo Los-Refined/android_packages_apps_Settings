@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">సమగ్రత, స్పూఫింగ్ మరియు రిఫైన్డ్ ROM నియంత్రణలు</string>
     <string name="refined_settings_integrity_category">డివైస్ సమగ్రత</string>
     <string name="refined_settings_pif_config_title">Play Integrity ఫిక్స్ కాన్ఫిగరేషన్</string>
+    <string name="refined_settings_pif_category">Play Integrity నియంత్రణలు</string>
     <string name="refined_settings_pif_config_summary">ఏ కాన్ఫిగరేషన్ కూడా లోడ్ చేయలేదు</string>
     <string name="refined_settings_pif_import_title">PIF కాన్ఫిగరేషన్‌ను ఇంపోర్ట్ చేయండి</string>
     <string name="refined_settings_pif_import_summary">JSON లేదా ప్రాపర్టీ-ఫార్మెట్ కాన్ఫిగరేషన్‌ను లోడ్ చేయండి</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore కాన్ఫిగరేషన్</string>
     <string name="refined_settings_keybox_fetch_title">కీబాక్స్‌ను పొందండి</string>
     <string name="refined_settings_keybox_fetch_summary">కాన్ఫిగర్ చేసిన HTTPS కీబాక్స్ సోర్స్‌ను డౌన్‌లోడ్ చేసి, ధృవీకరించండి</string>
     <string name="refined_settings_keybox_source_title">కీబాక్స్ సోర్స్</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">సేవ్ చేయండి</string>
     <string name="refined_settings_development_category">డెవలపర్ నియంత్రణలు</string>
+    <string name="refined_settings_hide_developer_options_title">డెవలపర్ ఎంపికలను దాచండి</string>
+    <string name="refined_settings_hide_developer_options_summary">సెట్టింగ్‌ల ప్రధాన మెనూ నుండి డెవలపర్ ఎంపికలను తొలగించి, వాటి నియంత్రణలను నిలిపివేయండి</string>
+    <string name="refined_settings_hide_adb_title">USB మరియు వైర్‌లెస్ డీబగ్గింగ్‌ను దాచండి</string>
+    <string name="refined_settings_hide_adb_summary">ఈ టాగుల్ ప్రారంభించబడినప్పుడు USB డీబగ్గింగ్ మరియు వైర్‌లెస్ ADBను నిలిపివేయండి</string>
     <string name="refined_settings_developer_options_title">డెవలపర్ ఆప్షన్‌లు మరియు ADB</string>
     <string name="refined_settings_developer_options_summary">డివైస్ యొక్క వాస్తవ డీబగ్గింగ్ సెట్టింగ్‌లను మేనేజ్ చేయండి</string>
 </resources>

@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">کنترل‌های توسعه‌دهنده</string>
     <string name="refined_settings_developer_options_title">گزینه‌های توسعه‌دهنده و ADB</string>
     <string name="refined_settings_developer_options_summary">مدیریت تنظیمات اشکال‌زدایی فعلی دستگاه</string>
+    <string name="refined_settings_pif_category">کنترل‌های Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">پیکربندی TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">پنهان کردن گزینه‌های توسعه‌دهنده</string>
+    <string name="refined_settings_hide_developer_options_summary">گزینه‌های توسعه‌دهنده را از منوی اصلی تنظیمات حذف و کنترل‌های آن‌ها را غیرفعال کنید</string>
+    <string name="refined_settings_hide_adb_title">پنهان کردن اشکال‌زدایی USB و بی‌سیم</string>
+    <string name="refined_settings_hide_adb_summary">هنگامی که این گزینه فعال است، اشکال‌زدایی USB و ADB بی‌سیم را غیرفعال کنید</string>
 </resources>

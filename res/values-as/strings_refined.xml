@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">ডেভেলপার কন্ট্রোল</string>
     <string name="refined_settings_developer_options_title">ডেভেলপার বিকল্প এবং ADB</string>
     <string name="refined_settings_developer_options_summary">ডিভাইসের বর্তমান ডিবাগিং সেটিংস ম্যানেজ করুন</string>
+    <string name="refined_settings_pif_category">Play Integrity নিয়ন্ত্ৰণ</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore কনফিগাৰেশ্যন</string>
+    <string name="refined_settings_hide_developer_options_title">ডেভেলপাৰ বিকল্পসমূহ লুকুৱাওক</string>
+    <string name="refined_settings_hide_developer_options_summary">ছেটিংছৰ মূল মেনুৰ পৰা ডেভেলপাৰ বিকল্পসমূহ আঁতৰাই ইয়াৰ নিয়ন্ত্ৰণসমূহ নিষ্ক্ৰিয় কৰক</string>
+    <string name="refined_settings_hide_adb_title">USB আৰু বেতাঁৰ ডিবাগিং লুকুৱাওক</string>
+    <string name="refined_settings_hide_adb_summary">এই টগল সক্ৰিয় হৈ থকালৈকে USB ডিবাগিং আৰু বেতাঁৰ ADB নিষ্ক্ৰিয় কৰক</string>
 </resources>

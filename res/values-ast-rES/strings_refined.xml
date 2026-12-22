@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Controles para desarrolladores</string>
     <string name="refined_settings_developer_options_title">Opciones para desarrolladores y ADB</string>
     <string name="refined_settings_developer_options_summary">Gestionar la configuración de depuración actual del dispositivo</string>
+    <string name="refined_settings_pif_category">Controles de Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Configuración de TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Anubrir les opciones de desendolcador</string>
+    <string name="refined_settings_hide_developer_options_summary">Quitar les opciones de desendolcador del menú principal de Configuración y desactivar los sos controles</string>
+    <string name="refined_settings_hide_adb_title">Anubrir la depuración USB y inalámbrica</string>
+    <string name="refined_settings_hide_adb_summary">Desactivar la depuración USB y l’ADB inalámbricu mientres esti interruptor tea activáu</string>
 </resources>

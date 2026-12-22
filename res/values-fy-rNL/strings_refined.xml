@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Play Integrity-kontrôles</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore-konfiguraasje</string>
+    <string name="refined_settings_hide_developer_options_title">Untwikkeldersopsjes ferbergje</string>
+    <string name="refined_settings_hide_developer_options_summary">Fuortsmite de ûntwikkeldersopsjes út it haadmenu fan Ynstellings en skeakelje har kontrôles út</string>
+    <string name="refined_settings_hide_adb_title">USB- en triedleaze debuggen ferbergje</string>
+    <string name="refined_settings_hide_adb_summary">Skeakelje USB-debuggen en triedleaze ADB út wylst dizze opsje ynskeakele is</string>
 </resources>

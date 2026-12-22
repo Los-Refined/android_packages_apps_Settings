@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Цілісність, спуфінг і розширені елементи керування ROM</string>
     <string name="refined_settings_integrity_category">Цілісність пристрою</string>
     <string name="refined_settings_pif_config_title">Конфігурація виправлення Play Integrity</string>
+    <string name="refined_settings_pif_category">Керування Play Integrity</string>
     <string name="refined_settings_pif_config_summary">Конфігурацію не завантажено</string>
     <string name="refined_settings_pif_import_title">Імпортувати конфігурацію PIF</string>
     <string name="refined_settings_pif_import_summary">Завантажити конфігурацію JSON або конфігурацію у форматі властивостей</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Підміна Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Застосувати профіль сумісності до Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">Конфігурація TrickyStore</string>
     <string name="refined_settings_keybox_fetch_title">Отримати кейбокс</string>
     <string name="refined_settings_keybox_fetch_summary">Завантажити та перевірити налаштоване джерело кейбоксу HTTPS</string>
     <string name="refined_settings_keybox_source_title">Джерело кейбоксу</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">Приховати параметри розробника</string>
+    <string name="refined_settings_hide_developer_options_summary">Вилучити параметри розробника з головного меню Налаштувань і вимкнути їхні елементи керування</string>
+    <string name="refined_settings_hide_adb_title">Приховати налагодження через USB і бездротове налагодження</string>
+    <string name="refined_settings_hide_adb_summary">Вимкнути налагодження через USB і бездротовий ADB, доки цей перемикач увімкнено</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Play Integrity નિયંત્રણો</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore ગોઠવણી</string>
+    <string name="refined_settings_hide_developer_options_title">ડેવલપર વિકલ્પો છુપાવો</string>
+    <string name="refined_settings_hide_developer_options_summary">સેટિંગ્સના મુખ્ય મેનૂમાંથી ડેવલપર વિકલ્પો દૂર કરો અને તેમના નિયંત્રણો અક્ષમ કરો</string>
+    <string name="refined_settings_hide_adb_title">USB અને વાયરલેસ ડિબગીંગ છુપાવો</string>
+    <string name="refined_settings_hide_adb_summary">આ વિકલ્પ સક્રિય હોય ત્યારે USB ડિબગીંગ અને વાયરલેસ ADB અક્ષમ કરો</string>
 </resources>

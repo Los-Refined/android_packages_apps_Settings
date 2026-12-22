@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">സമഗ്രത, സ്പൂഫിംഗ്, ശുദ്ധീകരിച്ച ROM നിയന്ത്രണങ്ങൾ</string>
     <string name="refined_settings_integrity_category">ഉപകരണ സമഗ്രത</string>
     <string name="refined_settings_pif_config_title">Play Integrity ക്രമീകരണം പരിഹരിക്കുക</string>
+    <string name="refined_settings_pif_category">PIF (Play Integrity) നിയന്ത്രണങ്ങൾ</string>
     <string name="refined_settings_pif_config_summary">ഒരു ക്രമീകരണവും ലോഡ് ചെയ്തിട്ടില്ല</string>
     <string name="refined_settings_pif_import_title">PIF ക്രമീകരണം ഇംപോർട്ട് ചെയ്യുക</string>
     <string name="refined_settings_pif_import_summary">ഒരു JSON അല്ലെങ്കിൽ പ്രോപ്പർട്ടി-ഫോർമാറ്റ് ക്രമീകരണം ലോഡ് ചെയ്യുക</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Snapchat സ്പൂഫ് ചെയ്യുക</string>
     <string name="refined_settings_pif_snapchat_summary">അനുയോജ്യത പ്രൊഫൈൽ Snapchat-ലേക്ക് പ്രയോഗിക്കുക</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore ക്രമീകരണം</string>
     <string name="refined_settings_keybox_fetch_title">Fetch keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Download and validate the configured HTTPS keybox source</string>
     <string name="refined_settings_keybox_source_title">Keybox source</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">സേവ് ചെയ്യുക</string>
     <string name="refined_settings_development_category">ഡെവലപ്പർ നിയന്ത്രണങ്ങൾ</string>
+    <string name="refined_settings_hide_developer_options_title">ഡെവലപ്പർ ഓപ്ഷനുകൾ മറയ്ക്കുക</string>
+    <string name="refined_settings_hide_developer_options_summary">ക്രമീകരണങ്ങളുടെ പ്രധാന മെനുവിൽ നിന്ന് ഡെവലപ്പർ ഓപ്ഷനുകൾ നീക്കംചെയ്ത് അവയുടെ നിയന്ത്രണങ്ങൾ പ്രവർത്തനരഹിതമാക്കുക</string>
+    <string name="refined_settings_hide_adb_title">USB, വയർലെസ് ഡീബഗ്ഗിംഗ് മറയ്ക്കുക</string>
+    <string name="refined_settings_hide_adb_summary">ഈ ടോഗിൾ പ്രവർത്തനക്ഷമമായിരിക്കുമ്പോൾ USB ഡീബഗ്ഗിംഗും വയർലെസ് ADBയും പ്രവർത്തനരഹിതമാക്കുക</string>
     <string name="refined_settings_developer_options_title">ഡെവലപ്പർ ഓപ്ഷനുകളും ADB</string>
     <string name="refined_settings_developer_options_summary">ഉപകരണത്തിന്റെ യഥാർത്ഥ ഡീബഗ്ഗിംഗ് ക്രമീകരണങ്ങൾ മാനേജ് ചെയ്യുക</string>
 </resources>

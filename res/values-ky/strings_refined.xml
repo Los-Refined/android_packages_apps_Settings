@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Ишенимдүүлүк, жалган маалымат жана Өркүндөтүлгөн ROM башкаруулары</string>
     <string name="refined_settings_integrity_category">Түзмөктүн ишенимдүүлүгү</string>
     <string name="refined_settings_pif_config_title">Play Integrity Жөндөөлөрдү оңдоо</string>
+    <string name="refined_settings_pif_category">PIF (Play Integrity) башкаруулары</string>
     <string name="refined_settings_pif_config_summary">Эч кандай жөндөө жүктөлгөн жок</string>
     <string name="refined_settings_pif_import_title">PIF жөндөөлөрүн импорттоо</string>
     <string name="refined_settings_pif_import_summary">JSON же касиет форматындагы жөндөөлөрдү жүктөө</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Snapchat жалгандоо</string>
     <string name="refined_settings_pif_snapchat_summary">Шайкештик профилин Snapchat\'ке колдонуу</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore конфигурациясы</string>
     <string name="refined_settings_keybox_fetch_title">Ачкыч кутусун алуу</string>
     <string name="refined_settings_keybox_fetch_summary">Жөндөлгөн HTTPS ачкыч кутусунун булагын жүктөп алып, текшерүү</string>
     <string name="refined_settings_keybox_source_title">Ачкыч кутусунун булагы</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">Иштеп чыгуучунун параметрлерин жашыруу</string>
+    <string name="refined_settings_hide_developer_options_summary">Иштеп чыгуучунун параметрлерин Жөндөөлөрдүн негизги менюсунан алып салып, алардын башкаруу элементтерин өчүрүү</string>
+    <string name="refined_settings_hide_adb_title">USB жана зымсыз мүчүлүштүктөрдү оңдоону жашыруу</string>
+    <string name="refined_settings_hide_adb_summary">Бул которгуч күйүп турганда USB мүчүлүштүктөрдү оңдоону жана зымсыз ADBни өчүрүү</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

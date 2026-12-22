@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Isenqaden n Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Tawila n TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Ffer tixtiṛiyin n uneflay</string>
+    <string name="refined_settings_hide_developer_options_summary">Kkes tixtiṛiyin n uneflay seg wumuɣ agejdan n Iɣewwaṛen, sakin sseḥbes isenqaden-nsent</string>
+    <string name="refined_settings_hide_adb_title">Ffer aseɣẓan USB akked win war n uḍris</string>
+    <string name="refined_settings_hide_adb_summary">Sseḥbes aseɣẓan USB akked ADB war n uḍris mi ara yermed ufran-a</string>
 </resources>

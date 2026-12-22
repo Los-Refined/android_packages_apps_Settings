@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Kehittäjän ohjaimet</string>
     <string name="refined_settings_developer_options_title">Kehittäjäasetukset ja ADB</string>
     <string name="refined_settings_developer_options_summary">Hallinnoi laitteen nykyisiä virheenkorjausasetuksia</string>
+    <string name="refined_settings_pif_category">Play Integrity -ohjaimet</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore-määritys</string>
+    <string name="refined_settings_hide_developer_options_title">Piilota kehittäjäasetukset</string>
+    <string name="refined_settings_hide_developer_options_summary">Poista kehittäjäasetukset Asetusten päävalikosta ja poista niiden ohjaimet käytöstä</string>
+    <string name="refined_settings_hide_adb_title">Piilota USB- ja langaton virheenkorjaus</string>
+    <string name="refined_settings_hide_adb_summary">Poista USB-virheenkorjaus ja langaton ADB käytöstä, kun tämä asetus on käytössä</string>
 </resources>

@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Kontrol Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Konfigurasi TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Sembunyikan opsi pengembang</string>
+    <string name="refined_settings_hide_developer_options_summary">Hapus opsi pengembang dari menu utama Setelan dan nonaktifkan kontrolnya</string>
+    <string name="refined_settings_hide_adb_title">Sembunyikan debug USB dan nirkabel</string>
+    <string name="refined_settings_hide_adb_summary">Nonaktifkan debug USB dan ADB nirkabel saat opsi ini diaktifkan</string>
 </resources>

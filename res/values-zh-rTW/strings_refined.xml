@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">完整性、假冒和精簡 ROM 控制項</string>
     <string name="refined_settings_integrity_category">裝置完整性</string>
     <string name="refined_settings_pif_config_title">Play Integrity 修復設定</string>
+    <string name="refined_settings_pif_category">Play Integrity 控制項</string>
     <string name="refined_settings_pif_config_summary">未載入任何設定</string>
     <string name="refined_settings_pif_import_title">匯入 PIF 設定</string>
     <string name="refined_settings_pif_import_summary">載入 JSON 或屬性格式設定</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">偽造 Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">將相容性設定檔套用至 Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore 設定</string>
     <string name="refined_settings_keybox_fetch_title">Fetch keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Download and validate the configured HTTPS keybox source</string>
     <string name="refined_settings_keybox_source_title">Keybox source</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">這會從安全設定中移除 PIF、TrickyStore 和遊戲欺騙資料。不會移除使用者檔案。</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">隱藏開發人員選項</string>
+    <string name="refined_settings_hide_developer_options_summary">從「設定」主選單中移除開發人員選項，並停用其控制項</string>
+    <string name="refined_settings_hide_adb_title">隱藏 USB 與無線偵錯</string>
+    <string name="refined_settings_hide_adb_summary">啟用此切換開關時，停用 USB 偵錯與無線 ADB</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">የዴቨሎፐር መቆጣጠሪያዎች</string>
     <string name="refined_settings_developer_options_title">የዴቨሎፐር አማራጮች እና ADB</string>
     <string name="refined_settings_developer_options_summary">የመሣሪያውን እውነተኛ የዲባጊንግ ቅንብሮችን ያስተዳድሩ</string>
+    <string name="refined_settings_pif_category">የPlay Integrity መቆጣጠሪያዎች</string>
+    <string name="refined_settings_trickystore_config_category">የTrickyStore ውቅር</string>
+    <string name="refined_settings_hide_developer_options_title">የገንቢ አማራጮችን ደብቅ</string>
+    <string name="refined_settings_hide_developer_options_summary">የገንቢ አማራጮችን ከዋናው የቅንብሮች ምናሌ ያስወግዱ እና መቆጣጠሪያዎቻቸውን ያሰናክሉ</string>
+    <string name="refined_settings_hide_adb_title">USB እና ገመድ አልባ ማረሚያን ደብቅ</string>
+    <string name="refined_settings_hide_adb_summary">ይህ መቀየሪያ እስከበራ ድረስ USB ማረሚያን እና ገመድ አልባ ADBን ያሰናክሉ</string>
 </resources>

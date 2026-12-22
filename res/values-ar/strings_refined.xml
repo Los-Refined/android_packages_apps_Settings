@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">عناصر التحكم الخاصة بالمطور</string>
     <string name="refined_settings_developer_options_title">خيارات المطور وADB</string>
     <string name="refined_settings_developer_options_summary">إدارة إعدادات التصحيح الفعلية للجهاز</string>
+    <string name="refined_settings_pif_category">عناصر تحكم Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">تكوين TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">إخفاء خيارات المطور</string>
+    <string name="refined_settings_hide_developer_options_summary">إزالة خيارات المطور من القائمة الرئيسية للإعدادات وتعطيل عناصر التحكم الخاصة بها</string>
+    <string name="refined_settings_hide_adb_title">إخفاء تصحيح USB واللاسلكي</string>
+    <string name="refined_settings_hide_adb_summary">تعطيل تصحيح USB وADB اللاسلكي أثناء تفعيل هذا الخيار</string>
 </resources>

@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Play Integrity controls</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore configuration</string>
+    <string name="refined_settings_hide_developer_options_title">Hide developer options</string>
+    <string name="refined_settings_hide_developer_options_summary">Remove Developer options from the main Settings menu and disable its controls</string>
+    <string name="refined_settings_hide_adb_title">Hide USB and wireless debugging</string>
+    <string name="refined_settings_hide_adb_summary">Disable USB debugging and wireless ADB while this toggle is enabled</string>
 </resources>

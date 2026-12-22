@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Контроли за програмисти</string>
     <string name="refined_settings_developer_options_title">Опции за програмисти и ADB</string>
     <string name="refined_settings_developer_options_summary">Управление на действителните настройки за отстраняване на грешки на устройството</string>
+    <string name="refined_settings_pif_category">Контроли на Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Конфигурация на TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Скриване на опциите за разработчици</string>
+    <string name="refined_settings_hide_developer_options_summary">Премахване на опциите за разработчици от главното меню на настройките и деактивиране на контролите им</string>
+    <string name="refined_settings_hide_adb_title">Скриване на USB и безжичното отстраняване на грешки</string>
+    <string name="refined_settings_hide_adb_summary">Деактивиране на USB отстраняването на грешки и безжичния ADB, докато този превключвател е включен</string>
 </resources>

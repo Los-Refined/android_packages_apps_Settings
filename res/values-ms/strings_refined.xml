@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integriti, pemalsuan dan kawalan ROM Halus</string>
     <string name="refined_settings_integrity_category">Integriti peranti</string>
     <string name="refined_settings_pif_config_title">Konfigurasi Pembaikan Play Integrity</string>
+    <string name="refined_settings_pif_category">Kawalan PIF (Play Integrity)</string>
     <string name="refined_settings_pif_config_summary">Tiada konfigurasi dimuatkan</string>
     <string name="refined_settings_pif_import_title">Import konfigurasi PIF</string>
     <string name="refined_settings_pif_import_summary">Muatkan konfigurasi JSON atau format sifat</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">Konfigurasi TrickyStore</string>
     <string name="refined_settings_keybox_fetch_title">Fetch keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Download and validate the configured HTTPS keybox source</string>
     <string name="refined_settings_keybox_source_title">Keybox source</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">Ini membuang PIF, TrickyStore dan data pemalsuan permainan daripada tetapan selamat. Ia tidak membuang fail pengguna.</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">Sembunyikan pilihan pembangun</string>
+    <string name="refined_settings_hide_developer_options_summary">Alih keluar pilihan pembangun daripada menu utama Tetapan dan nyahdayakan kawalannya</string>
+    <string name="refined_settings_hide_adb_title">Sembunyikan penyahpepijatan USB dan wayarles</string>
+    <string name="refined_settings_hide_adb_summary">Nyahdayakan penyahpepijatan USB dan ADB wayarles apabila togol ini didayakan</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

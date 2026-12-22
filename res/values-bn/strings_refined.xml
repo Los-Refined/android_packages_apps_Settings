@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">ডেভেলপার কন্ট্রোল</string>
     <string name="refined_settings_developer_options_title">ডেভেলপার বিকল্প এবং ADB</string>
     <string name="refined_settings_developer_options_summary">ডিভাইসের বর্তমান ডিবাগিং সেটিংস ম্যানেজ করুন</string>
+    <string name="refined_settings_pif_category">Play Integrity নিয়ন্ত্রণ</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore কনফিগারেশন</string>
+    <string name="refined_settings_hide_developer_options_title">ডেভেলপার অপশন লুকান</string>
+    <string name="refined_settings_hide_developer_options_summary">সেটিংসের প্রধান মেনু থেকে ডেভেলপার অপশন সরিয়ে তাদের নিয়ন্ত্রণ নিষ্ক্রিয় করুন</string>
+    <string name="refined_settings_hide_adb_title">USB ও ওয়্যারলেস ডিবাগিং লুকান</string>
+    <string name="refined_settings_hide_adb_summary">এই টগল চালু থাকা অবস্থায় USB ডিবাগিং ও ওয়্যারলেস ADB নিষ্ক্রিয় করুন</string>
 </resources>

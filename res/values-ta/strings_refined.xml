@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">ஒருமைப்பாடு, ஸ்பூஃபிங் மற்றும் மேம்படுத்தப்பட்ட ROM கட்டுப்பாடுகள்</string>
     <string name="refined_settings_integrity_category">சாதன ஒருமைப்பாடு</string>
     <string name="refined_settings_pif_config_title">Play Integrity சரிசெய்தல் உள்ளமைவு</string>
+    <string name="refined_settings_pif_category">Play Integrity கட்டுப்பாடுகள்</string>
     <string name="refined_settings_pif_config_summary">எந்த உள்ளமைவும் ஏற்றப்படவில்லை</string>
     <string name="refined_settings_pif_import_title">PIF உள்ளமைவை இறக்குமதி செய்க</string>
     <string name="refined_settings_pif_import_summary">JSON அல்லது சொத்து-வடிவமைப்பு உள்ளமைவை ஏற்றவும்</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore உள்ளமைவு</string>
     <string name="refined_settings_keybox_fetch_title">கீബോக்ஸைப் பெறுதல்</string>
     <string name="refined_settings_keybox_fetch_summary">அமைக்கப்பட்ட HTTPS கீபோக்ஸ் மூலத்தை பதிவிறக்கி சரிபார்த்தல்</string>
     <string name="refined_settings_keybox_source_title">கீபோக்ஸ் மூலம்</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">சேமி</string>
     <string name="refined_settings_development_category">டெவலப்பர் கட்டுப்பாடுகள்</string>
+    <string name="refined_settings_hide_developer_options_title">டெவலப்பர் விருப்பங்களை மறை</string>
+    <string name="refined_settings_hide_developer_options_summary">அமைப்புகளின் முதன்மை மெனுவிலிருந்து டெவலப்பர் விருப்பங்களை அகற்றி, அவற்றின் கட்டுப்பாடுகளை முடக்கு</string>
+    <string name="refined_settings_hide_adb_title">USB மற்றும் வயர்லெஸ் பிழைத்திருத்தத்தை மறை</string>
+    <string name="refined_settings_hide_adb_summary">இந்த மாற்று இயக்கப்பட்டிருக்கும்போது USB பிழைத்திருத்தம் மற்றும் வயர்லெஸ் ADB-ஐ முடக்கு</string>
     <string name="refined_settings_developer_options_title">டெவலப்பர் விருப்பங்கள் மற்றும் ADB</string>
     <string name="refined_settings_developer_options_summary">சாதனத்தின் தற்போதைய பிழைத்திருத்த அமைப்புகளை நிர்வகித்தல்</string>
 </resources>

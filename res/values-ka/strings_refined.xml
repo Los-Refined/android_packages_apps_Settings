@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Play Integrity-ის მართვის ელემენტები</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore-ის კონფიგურაცია</string>
+    <string name="refined_settings_hide_developer_options_title">დეველოპერის პარამეტრების დამალვა</string>
+    <string name="refined_settings_hide_developer_options_summary">წაშალეთ დეველოპერის პარამეტრები პარამეტრების მთავარი მენიუდან და გამორთეთ მათი მართვის ელემენტები</string>
+    <string name="refined_settings_hide_adb_title">USB-ისა და უსადენო გამართვის დამალვა</string>
+    <string name="refined_settings_hide_adb_summary">გამორთეთ USB-ის გამართვა და უსადენო ADB, სანამ ეს პარამეტრი ჩართულია</string>
 </resources>

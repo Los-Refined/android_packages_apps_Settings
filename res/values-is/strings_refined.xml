@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Stýringar Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Uppsetning TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Fela þróunarvalkosti</string>
+    <string name="refined_settings_hide_developer_options_summary">Fjarlægðu þróunarvalkosti úr aðalvalmynd Stillinga og slökktu á stýringum þeirra</string>
+    <string name="refined_settings_hide_adb_title">Fela USB- og þráðlausa aflúsun</string>
+    <string name="refined_settings_hide_adb_summary">Slökktu á USB-aflúsun og þráðlausu ADB á meðan þessi valkostur er virkur</string>
 </resources>

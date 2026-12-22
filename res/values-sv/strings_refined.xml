@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integrity, spoofing and Refined ROM controls</string>
     <string name="refined_settings_integrity_category">Device integrity</string>
     <string name="refined_settings_pif_config_title">Play Integrity Fix configuration</string>
+    <string name="refined_settings_pif_category">Kontroller för Play Integrity</string>
     <string name="refined_settings_pif_config_summary">No configuration loaded</string>
     <string name="refined_settings_pif_import_title">Import PIF configuration</string>
     <string name="refined_settings_pif_import_summary">Load a JSON or property-format configuration</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore-konfiguration</string>
     <string name="refined_settings_keybox_fetch_title">Hämta nyckellåda</string>
     <string name="refined_settings_keybox_fetch_summary">Hämta och validera den konfigurerade källan för HTTPS-nyckellådan</string>
     <string name="refined_settings_keybox_source_title">Källa för nyckellåda</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">Spara</string>
     <string name="refined_settings_development_category">Utvecklarkontroller</string>
+    <string name="refined_settings_hide_developer_options_title">Dölj utvecklaralternativ</string>
+    <string name="refined_settings_hide_developer_options_summary">Ta bort utvecklaralternativen från Inställningars huvudmeny och inaktivera deras kontroller</string>
+    <string name="refined_settings_hide_adb_title">Dölj USB- och trådlös felsökning</string>
+    <string name="refined_settings_hide_adb_summary">Inaktivera USB-felsökning och trådlös ADB när detta reglage är aktiverat</string>
     <string name="refined_settings_developer_options_title">Utvecklaralternativ och ADB</string>
     <string name="refined_settings_developer_options_summary">Hantera enhetens aktuella felsökningsinställningar</string>
 </resources>

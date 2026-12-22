@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integrity, spoofing and Refined ROM controls</string>
     <string name="refined_settings_integrity_category">Device integrity</string>
     <string name="refined_settings_pif_config_title">Play Integrity Fix configuration</string>
+    <string name="refined_settings_pif_category">Play Integrity كونتروللىرى</string>
     <string name="refined_settings_pif_config_summary">No configuration loaded</string>
     <string name="refined_settings_pif_import_title">Import PIF configuration</string>
     <string name="refined_settings_pif_import_summary">Load a JSON or property-format configuration</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Snapchat\'i taklit et</string>
     <string name="refined_settings_pif_snapchat_summary">Uyumluluk profilini Snapchat\'e uygula</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore سەپلەش</string>
     <string name="refined_settings_keybox_fetch_title">Fetch keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Download and validate the configured HTTPS keybox source</string>
     <string name="refined_settings_keybox_source_title">Keybox source</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">Kaydet</string>
     <string name="refined_settings_development_category">Geliştirici kontrolleri</string>
+    <string name="refined_settings_hide_developer_options_title">پروگرامما تۈزگۈچى تاللانمىلىرىنى يوشۇرۇش</string>
+    <string name="refined_settings_hide_developer_options_summary">پروگرامما تۈزگۈچى تاللانمىلىرىنى تەڭشەكلەرنىڭ ئاساسىي تىزىملىكىدىن چىقىرىۋېتىپ، ئۇنىڭ كونتروللىرىنى چەكلەش</string>
+    <string name="refined_settings_hide_adb_title">USB ۋە سىمسىز خاتالىق تۈزىتىشنى يوشۇرۇش</string>
+    <string name="refined_settings_hide_adb_summary">بۇ ئالماشتۇرغۇچ ئېچىلغاندا USB خاتالىق تۈزىتىش ۋە سىمسىز ADB نى چەكلەش</string>
     <string name="refined_settings_developer_options_title">Geliştirici seçenekleri ve ADB</string>
     <string name="refined_settings_developer_options_summary">Cihazın mevcut hata ayıklama ayarlarını yönetin</string>
 </resources>

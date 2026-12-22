@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Tính toàn vẹn, giả mạo và các biện pháp kiểm soát ROM nâng cao</string>
     <string name="refined_settings_integrity_category">Tính toàn vẹn của thiết bị</string>
     <string name="refined_settings_pif_config_title">Cấu hình sửa lỗi Play Integrity</string>
+    <string name="refined_settings_pif_category">Các chế độ điều khiển Play Integrity</string>
     <string name="refined_settings_pif_config_summary">Không có cấu hình nào được tải</string>
     <string name="refined_settings_pif_import_title">Nhập cấu hình PIF</string>
     <string name="refined_settings_pif_import_summary">Tải cấu hình JSON hoặc cấu hình định dạng thuộc tính</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">Cấu hình TrickyStore</string>
     <string name="refined_settings_keybox_fetch_title">Lấy hộp khóa</string>
     <string name="refined_settings_keybox_fetch_summary">Tải xuống và xác thực nguồn hộp khóa HTTPS đã được cấu hình</string>
     <string name="refined_settings_keybox_source_title">Nguồn hộp khóa</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">Thao tác này sẽ xóa PIF, TrickyStore và dữ liệu giả mạo trò chơi khỏi cài đặt bảo mật. Thao tác này không xóa các tệp của người dùng.</string>
     <string name="refined_settings_save">Lưu</string>
     <string name="refined_settings_development_category">Điều khiển của nhà phát triển</string>
+    <string name="refined_settings_hide_developer_options_title">Ẩn tùy chọn nhà phát triển</string>
+    <string name="refined_settings_hide_developer_options_summary">Xóa tùy chọn nhà phát triển khỏi trình đơn chính của Cài đặt và tắt các tùy chọn điều khiển này</string>
+    <string name="refined_settings_hide_adb_title">Ẩn tính năng gỡ lỗi USB và không dây</string>
+    <string name="refined_settings_hide_adb_summary">Tắt tính năng gỡ lỗi USB và ADB không dây khi bật nút chuyển này</string>
     <string name="refined_settings_developer_options_title">Tùy chọn của nhà phát triển và ADB</string>
     <string name="refined_settings_developer_options_summary">Quản lý cài đặt gỡ lỗi thực tế của thiết bị</string>
 </resources>

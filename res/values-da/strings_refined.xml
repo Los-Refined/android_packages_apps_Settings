@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Play Integrity-kontrol</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore-konfiguration</string>
+    <string name="refined_settings_hide_developer_options_title">Skjul udviklerindstillinger</string>
+    <string name="refined_settings_hide_developer_options_summary">Fjern udviklerindstillinger fra menuen Indstillinger, og deaktiver deres kontrolelementer</string>
+    <string name="refined_settings_hide_adb_title">Skjul USB- og trådløs fejlfinding</string>
+    <string name="refined_settings_hide_adb_summary">Deaktivér USB-fejlfinding og trådløs ADB, mens denne kontakt er aktiveret</string>
 </resources>

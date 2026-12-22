@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integrity, spoofing and Refined ROM controls</string>
     <string name="refined_settings_integrity_category">Device integrity</string>
     <string name="refined_settings_pif_config_title">Play Integrity Fix configuration</string>
+    <string name="refined_settings_pif_category">Kontrollet e Play Integrity</string>
     <string name="refined_settings_pif_config_summary">No configuration loaded</string>
     <string name="refined_settings_pif_import_title">Import PIF configuration</string>
     <string name="refined_settings_pif_import_summary">Load a JSON or property-format configuration</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">Konfigurimi i TrickyStore</string>
     <string name="refined_settings_keybox_fetch_title">Merr kutinë e çelësave</string>
     <string name="refined_settings_keybox_fetch_summary">Shkarko dhe vërteto burimin e konfiguruar të kutisë së çelësave HTTPS</string>
     <string name="refined_settings_keybox_source_title">Burimi i kutisë së çelësave</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">Ruaj</string>
     <string name="refined_settings_development_category">Kontrollet e zhvilluesit</string>
+    <string name="refined_settings_hide_developer_options_title">Fshih opsionet e zhvilluesit</string>
+    <string name="refined_settings_hide_developer_options_summary">Hiq opsionet e zhvilluesit nga menyja kryesore e Cilësimeve dhe çaktivizo kontrollet e tyre</string>
+    <string name="refined_settings_hide_adb_title">Fshih korrigjimin e gabimeve me USB dhe pa tel</string>
+    <string name="refined_settings_hide_adb_summary">Çaktivizo korrigjimin e gabimeve me USB dhe ADB pa tel kur ky çelës është aktiv</string>
     <string name="refined_settings_developer_options_title">Opsionet e zhvilluesit dhe ADB</string>
     <string name="refined_settings_developer_options_summary">Menaxho cilësimet aktuale të korrigjimit të gabimeve të pajisjes</string>
 </resources>

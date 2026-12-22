@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">کۆنترۆڵەکانی Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">ڕێکخستنی TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">شاردنەوەی هەڵبژاردەکانی گەشەپێدەر</string>
+    <string name="refined_settings_hide_developer_options_summary">هەڵبژاردەکانی گەشەپێدەر لە پەڕەی سەرەکیی ڕێکخستنەکان لاببە و کۆنترۆڵەکانی ناچالاک بکە</string>
+    <string name="refined_settings_hide_adb_title">شاردنەوەی دیباگکردنی USB و بێ‌سیم</string>
+    <string name="refined_settings_hide_adb_summary">دیباگکردنی USB و ADBی بێ‌سیم ناچالاک بکە لە کاتی چالاکبوونی ئەم گۆڕینەدا</string>
 </resources>

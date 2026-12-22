@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">ការគ្រប់គ្រង Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">ការកំណត់រចនាសម្ព័ន្ធ TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">លាក់ជម្រើសអ្នកអភិវឌ្ឍន៍</string>
+    <string name="refined_settings_hide_developer_options_summary">ដកជម្រើសអ្នកអភិវឌ្ឍន៍ចេញពីម៉ឺនុយការកំណត់ចម្បង ហើយបិទការគ្រប់គ្រងរបស់វា</string>
+    <string name="refined_settings_hide_adb_title">លាក់ការកែកំហុស USB និងឥតខ្សែ</string>
+    <string name="refined_settings_hide_adb_summary">បិទការកែកំហុស USB និង ADB ឥតខ្សែ ខណៈពេលជម្រើសនេះត្រូវបានបើក</string>
 </resources>

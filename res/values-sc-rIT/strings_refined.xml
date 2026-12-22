@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integrità, spoofing e controlli ROM avanzati</string>
     <string name="refined_settings_integrity_category">Integrità del dispositivo</string>
     <string name="refined_settings_pif_config_title">Configurazione Play Integrity Fix</string>
+    <string name="refined_settings_pif_category">Controllos de PIF (Play Integrity)</string>
     <string name="refined_settings_pif_config_summary">Nessuna configurazione caricata</string>
     <string name="refined_settings_pif_import_title">Importa configurazione PIF</string>
     <string name="refined_settings_pif_import_summary">Carica una configurazione JSON o in formato proprietà</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Spoof Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Apply the compatibility profile to Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">Cunfiguratzione de TrickyStore</string>
     <string name="refined_settings_keybox_fetch_title">Fetch keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Download and validate the configured HTTPS keybox source</string>
     <string name="refined_settings_keybox_source_title">Keybox source</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">Questa operazione rimuove PIF, TrickyStore e i dati di spoofing del gioco dalle impostazioni di sicurezza. Non rimuove i file utente.</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">Cuae is optzones de isvilupadores</string>
+    <string name="refined_settings_hide_developer_options_summary">Boga is optzones de isvilupadores dae su menu printzipale de is Impostatziones e disativa is controllos insoro</string>
+    <string name="refined_settings_hide_adb_title">Cuae sa curretzione de errores USB e sena filu</string>
+    <string name="refined_settings_hide_adb_summary">Disativa sa curretzione de errores USB e ADB sena filu cando custa palanca est ativada</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

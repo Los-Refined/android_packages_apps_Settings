@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integritāte, viltošana un uzlabotie ROM vadības elementi</string>
     <string name="refined_settings_integrity_category">Ierīces integritāte</string>
     <string name="refined_settings_pif_config_title">Play Integrity Labot konfigurāciju</string>
+    <string name="refined_settings_pif_category">PIF (Play Integrity) vadīklas</string>
     <string name="refined_settings_pif_config_summary">Nav ielādēta neviena konfigurācija</string>
     <string name="refined_settings_pif_import_title">Importēt PIF konfigurāciju</string>
     <string name="refined_settings_pif_import_summary">Ielādēt JSON vai rekvizītu formāta konfigurāciju</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Viltojiet Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Lietojiet saderības profilu Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore konfigurācija</string>
     <string name="refined_settings_keybox_fetch_title">Fetch keybox</string>
     <string name="refined_settings_keybox_fetch_summary">Download and validate the configured HTTPS keybox source</string>
     <string name="refined_settings_keybox_source_title">Keybox source</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">Tādējādi no drošajiem iestatījumiem tiek noņemti PIF, TrickyStore un spēļu viltošanas dati. Tā nenozņem lietotāja failus.</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">Paslēpt izstrādātāja opcijas</string>
+    <string name="refined_settings_hide_developer_options_summary">Noņemt izstrādātāja opcijas no galvenās Iestatījumu izvēlnes un atspējot to vadīklas</string>
+    <string name="refined_settings_hide_adb_title">Paslēpt USB un bezvadu atkļūdošanu</string>
+    <string name="refined_settings_hide_adb_summary">Atspējot USB atkļūdošanu un bezvadu ADB, kamēr šis slēdzis ir iespējots</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

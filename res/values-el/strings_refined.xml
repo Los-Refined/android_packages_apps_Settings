@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Στοιχεία ελέγχου προγραμματιστή</string>
     <string name="refined_settings_developer_options_title">Επιλογές προγραμματιστή και ADB</string>
     <string name="refined_settings_developer_options_summary">Διαχείριση των τρεχουσών ρυθμίσεων εντοπισμού σφαλμάτων της συσκευής</string>
+    <string name="refined_settings_pif_category">Έλεγχοι Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Διαμόρφωση TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Απόκρυψη επιλογών προγραμματιστή</string>
+    <string name="refined_settings_hide_developer_options_summary">Αφαίρεση των επιλογών προγραμματιστή από το κύριο μενού Ρυθμίσεων και απενεργοποίηση των στοιχείων ελέγχου τους</string>
+    <string name="refined_settings_hide_adb_title">Απόκρυψη εντοπισμού σφαλμάτων μέσω USB και ασύρματου δικτύου</string>
+    <string name="refined_settings_hide_adb_summary">Απενεργοποίηση του εντοπισμού σφαλμάτων μέσω USB και του ασύρματου ADB όσο είναι ενεργός αυτός ο διακόπτης</string>
 </resources>

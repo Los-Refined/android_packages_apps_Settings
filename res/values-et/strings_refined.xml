@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Play Integrity juhtelemendid</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore’i konfiguratsioon</string>
+    <string name="refined_settings_hide_developer_options_title">Peida arendaja valikud</string>
+    <string name="refined_settings_hide_developer_options_summary">Eemalda arendaja valikud seadete peamenüüst ja keela nende juhtelemendid</string>
+    <string name="refined_settings_hide_adb_title">Peida USB- ja traadita ühenduse silumine</string>
+    <string name="refined_settings_hide_adb_summary">Keela USB-silumine ja traadita ADB, kui see lüliti on sisse lülitatud</string>
 </resources>

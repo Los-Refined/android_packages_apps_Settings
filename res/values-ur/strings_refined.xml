@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">سالمیت، سپوفنگ اور بہتر کی گئی ROM کنٹرولز</string>
     <string name="refined_settings_integrity_category">ڈیوائس کی سالمیت</string>
     <string name="refined_settings_pif_config_title">Play Integrity کنفیگریشن درست کریں</string>
+    <string name="refined_settings_pif_category">Play Integrity کے کنٹرولز</string>
     <string name="refined_settings_pif_config_summary">کوئی کنفیگریشن لوڈ نہیں ہوئی</string>
     <string name="refined_settings_pif_import_title">PIF کنفیگریشن درآمد کریں</string>
     <string name="refined_settings_pif_import_summary">JSON یا پراپرٹی فارمیٹ کی کنفیگریشن لوڈ کریں</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Snapchat کو جعلی بنائیں</string>
     <string name="refined_settings_pif_snapchat_summary">مطابقت کی پروفائل کو Snapchat پر لاگو کریں</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore کی ترتیب</string>
     <string name="refined_settings_keybox_fetch_title">کی باکس حاصل کریں</string>
     <string name="refined_settings_keybox_fetch_summary">ترتیب شدہ HTTPS کی باکس سورس ڈاؤن لوڈ اور توثیق کریں</string>
     <string name="refined_settings_keybox_source_title">کی باکس سورس</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">یہ محفوظ سیٹنگز سے PIF، TrickyStore اور گیم اسپوفنگ کا ڈیٹا ہٹا دیتا ہے۔ یہ صارف کی فائلیں حذف نہیں کرتا۔</string>
     <string name="refined_settings_save">Save</string>
     <string name="refined_settings_development_category">Developer controls</string>
+    <string name="refined_settings_hide_developer_options_title">ڈیولپر کے اختیارات چھپائیں</string>
+    <string name="refined_settings_hide_developer_options_summary">ترتیبات کے مرکزی مینو سے ڈیولپر کے اختیارات ہٹا کر ان کے کنٹرولز کو غیر فعال کریں</string>
+    <string name="refined_settings_hide_adb_title">USB اور وائرلیس ڈیبگنگ چھپائیں</string>
+    <string name="refined_settings_hide_adb_summary">اس ٹوگل کے فعال ہونے تک USB ڈیبگنگ اور وائرلیس ADB کو غیر فعال کریں</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
 </resources>

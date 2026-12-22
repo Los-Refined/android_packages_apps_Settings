@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Commandes de Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Configuration de TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Masquer les options pour les développeurs</string>
+    <string name="refined_settings_hide_developer_options_summary">Supprimer les options pour les développeurs du menu principal des Paramètres et désactiver leurs commandes</string>
+    <string name="refined_settings_hide_adb_title">Masquer le débogage USB et sans fil</string>
+    <string name="refined_settings_hide_adb_summary">Désactiver le débogage USB et l’ADB sans fil lorsque cette option est activée</string>
 </resources>

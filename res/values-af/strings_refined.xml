@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Ontwikkelaarbeheer</string>
     <string name="refined_settings_developer_options_title">Ontwikkelaaropsies en ADB</string>
     <string name="refined_settings_developer_options_summary">Bestuur die toestel se werklike ontfoutingsinstellings</string>
+    <string name="refined_settings_pif_category">Play Integrity-beheer</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore-konfigurasie</string>
+    <string name="refined_settings_hide_developer_options_title">Versteek ontwikkelaaropsies</string>
+    <string name="refined_settings_hide_developer_options_summary">Verwyder ontwikkelaaropsies uit die hoofinstellingskieslys en deaktiveer die kontroles daarvan</string>
+    <string name="refined_settings_hide_adb_title">Versteek USB- en draadlose ontfouting</string>
+    <string name="refined_settings_hide_adb_summary">Deaktiveer USB-ontfouting en draadlose ADB terwyl hierdie skakelaar aktief is</string>
 </resources>

@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Ovládání Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Konfigurace TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Skrýt možnosti pro vývojáře</string>
+    <string name="refined_settings_hide_developer_options_summary">Odebrat možnosti pro vývojáře z hlavní nabídky Nastavení a deaktivovat jejich ovládací prvky</string>
+    <string name="refined_settings_hide_adb_title">Skrýt ladění přes USB a bezdrátové ladění</string>
+    <string name="refined_settings_hide_adb_summary">Deaktivovat ladění přes USB a bezdrátové ADB, když je tento přepínač zapnutý</string>
 </resources>

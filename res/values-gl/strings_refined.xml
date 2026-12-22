@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Controlos do programador</string>
     <string name="refined_settings_developer_options_title">Opcións do programador e ADB</string>
     <string name="refined_settings_developer_options_summary">Xestionar a configuración de depuración real do dispositivo</string>
+    <string name="refined_settings_pif_category">Controis de Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Configuración de TrickyStore</string>
+    <string name="refined_settings_hide_developer_options_title">Ocultar as opcións de desenvolvedor</string>
+    <string name="refined_settings_hide_developer_options_summary">Eliminar as opcións de desenvolvedor do menú principal de Configuracións e desactivar os seus controis</string>
+    <string name="refined_settings_hide_adb_title">Ocultar a depuración USB e sen fíos</string>
+    <string name="refined_settings_hide_adb_summary">Desactivar a depuración USB e o ADB sen fíos mentres esta opción estea activada</string>
 </resources>

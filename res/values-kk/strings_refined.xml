@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Developer controls</string>
     <string name="refined_settings_developer_options_title">Developer options and ADB</string>
     <string name="refined_settings_developer_options_summary">Manage the device’s actual debugging settings</string>
+    <string name="refined_settings_pif_category">Play Integrity басқару элементтері</string>
+    <string name="refined_settings_trickystore_config_category">TrickyStore конфигурациясы</string>
+    <string name="refined_settings_hide_developer_options_title">Әзірлеуші параметрлерін жасыру</string>
+    <string name="refined_settings_hide_developer_options_summary">Әзірлеуші параметрлерін Параметрлердің негізгі мәзірінен алып тастап, олардың басқару элементтерін өшіру</string>
+    <string name="refined_settings_hide_adb_title">USB және сымсыз отладтауды жасыру</string>
+    <string name="refined_settings_hide_adb_summary">Бұл параметр қосулы кезде USB арқылы отладтауды және сымсыз ADB-ны өшіру</string>
 </resources>

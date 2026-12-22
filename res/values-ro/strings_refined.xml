@@ -5,6 +5,7 @@
     <string name="refined_settings_summary">Integrity, spoofing and Refined ROM controls</string>
     <string name="refined_settings_integrity_category">Device integrity</string>
     <string name="refined_settings_pif_config_title">Play Integrity Fix configuration</string>
+    <string name="refined_settings_pif_category">Comenzi PIF (Play Integrity)</string>
     <string name="refined_settings_pif_config_summary">No configuration loaded</string>
     <string name="refined_settings_pif_import_title">Import PIF configuration</string>
     <string name="refined_settings_pif_import_summary">Load a JSON or property-format configuration</string>
@@ -33,6 +34,7 @@
     <string name="refined_settings_pif_snapchat_title">Falsificare Snapchat</string>
     <string name="refined_settings_pif_snapchat_summary">Aplicare profil de compatibilitate la Snapchat</string>
     <string name="refined_settings_trickystore_category">TrickyStore</string>
+    <string name="refined_settings_trickystore_config_category">Configurare TrickyStore</string>
     <string name="refined_settings_keybox_fetch_title">Preluare cutie chei</string>
     <string name="refined_settings_keybox_fetch_summary">Descărcați și validați sursa configurată a cutiei de chei HTTPS</string>
     <string name="refined_settings_keybox_source_title">Sursă cutie chei</string>
@@ -78,6 +80,10 @@
     <string name="refined_settings_reset_confirm_message">This removes PIF, TrickyStore and game spoofing data from secure settings. It does not remove user files.</string>
     <string name="refined_settings_save">Salvați</string>
     <string name="refined_settings_development_category">Comenzi pentru dezvoltatori</string>
+    <string name="refined_settings_hide_developer_options_title">Ascunde opțiunile pentru dezvoltatori</string>
+    <string name="refined_settings_hide_developer_options_summary">Elimină opțiunile pentru dezvoltatori din meniul principal Setări și dezactivează comenzile acestora</string>
+    <string name="refined_settings_hide_adb_title">Ascunde depanarea USB și wireless</string>
+    <string name="refined_settings_hide_adb_summary">Dezactivează depanarea USB și ADB wireless cât timp această opțiune este activată</string>
     <string name="refined_settings_developer_options_title">Opțiuni pentru dezvoltatori și ADB</string>
     <string name="refined_settings_developer_options_summary">Gestionați setările actuale de depanare ale dispozitivului</string>
 </resources>

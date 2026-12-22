@@ -80,4 +80,10 @@
     <string name="refined_settings_development_category">Kontrole za razvojne programere</string>
     <string name="refined_settings_developer_options_title">Opcije za razvojne programere i ADB</string>
     <string name="refined_settings_developer_options_summary">Upravljanje trenutačnim postavkama otklanjanja pogrešaka na uređaju</string>
+    <string name="refined_settings_pif_category">Kontrole za Play Integrity</string>
+    <string name="refined_settings_trickystore_config_category">Konfiguracija TrickyStorea</string>
+    <string name="refined_settings_hide_developer_options_title">Sakrij opcije za razvojne programere</string>
+    <string name="refined_settings_hide_developer_options_summary">Ukloni opcije za razvojne programere iz glavnog izbornika Postavki i onemogući njihove kontrole</string>
+    <string name="refined_settings_hide_adb_title">Sakrij USB i bežično otklanjanje pogrešaka</string>
+    <string name="refined_settings_hide_adb_summary">Onemogući USB otklanjanje pogrešaka i bežični ADB dok je ova opcija uključena</string>
 </resources>
