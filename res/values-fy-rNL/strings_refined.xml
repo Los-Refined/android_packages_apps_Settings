@@ -26,8 +26,8 @@
     <string name="refined_settings_pif_vending_build_summary">Het geconfigureerde buildprofiel toepassen op Google Play Store</string>
     <string name="refined_settings_pif_vending_sdk_title">Play Store SDK spoofen</string>
     <string name="refined_settings_pif_vending_sdk_summary">Het geconfigureerde SDK-niveau toepassen op Google Play Store</string>
-    <string name="refined_settings_pif_photos_title">Google Foto's spoofen</string>
-    <string name="refined_settings_pif_photos_summary">Het geconfigureerde Pixel-profiel toepassen op Google Foto's</string>
+    <string name="refined_settings_pif_photos_title">Google Foto\'s spoofen</string>
+    <string name="refined_settings_pif_photos_summary">Het geconfigureerde Pixel-profiel toepassen op Google Foto\'s</string>
     <string name="refined_settings_pif_netflix_title">Netflix spoofen</string>
     <string name="refined_settings_pif_netflix_summary">Het geconfigureerde profiel toepassen op Netflix</string>
     <string name="refined_settings_pif_snapchat_title">Snapchat spoofen</string>

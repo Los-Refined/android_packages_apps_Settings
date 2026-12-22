@@ -62,7 +62,7 @@
     <string name="refined_settings_trickystore_patch_summary">Cumraíocht paiste TrickyStore roghnach</string>
     <string name="refined_settings_spoofing_category">Brionnú airíonna</string>
     <string name="refined_settings_game_props_title">Próifílí airíonna cluiche</string>
-    <string name="refined_settings_game_props_summary">Léarscáil JSON d'ainmneacha pacáistí le sárú airíonna Tógála</string>
+    <string name="refined_settings_game_props_summary">Léarscáil JSON d\'ainmneacha pacáistí le sárú airíonna Tógála</string>
     <string name="refined_settings_reset_title">Athshocraigh socruithe sláine scagtha</string>
     <string name="refined_settings_reset_summary">Bain PIF, TrickyStore agus cumraíocht bhrionnaithe cluiche</string>
     <string name="refined_settings_no_config">No configuration loaded</string>
