@@ -28,22 +28,25 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Build
-import androidx.compose.material.icons.rounded.Chat
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.Close
@@ -53,8 +56,6 @@ import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.Movie
-import androidx.compose.material.icons.rounded.Photo
 import androidx.compose.material.icons.rounded.Policy
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Security
@@ -68,6 +69,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -92,18 +94,24 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.platform.rememberNestedScrollInteropConnection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.view.ViewCompat
 import com.android.settings.R
+import com.android.settingslib.spa.framework.theme.SettingsDimension
+import com.android.settingslib.spa.framework.theme.SettingsRadius
 import com.android.settingslib.spa.framework.theme.SettingsTheme
+import com.android.settingslib.spa.framework.theme.settingsBackground
 
 private enum class RefinedPage { HOME, PIF, TRICKY_STORE, DEVELOPMENT }
 
 private object RefinedShapes {
-    val outer = 24.dp
-    val inner = 4.dp
+    val outer = SettingsRadius.large2
+    val inner = SettingsRadius.extraSmall2
     val pill: Shape = CircleShape
 
     fun forIndex(index: Int, count: Int): Shape = when {
@@ -185,10 +193,12 @@ private fun RefinedScreen(content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(MaterialTheme.colorScheme.settingsBackground)
+            .windowInsetsPadding(WindowInsets.safeDrawing)
             .nestedScroll(rememberNestedScrollInteropConnection())
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp)
-            .padding(top = 8.dp, bottom = 32.dp),
+            .padding(horizontal = SettingsDimension.paddingLarge)
+            .padding(top = SettingsDimension.paddingSmall, bottom = 32.dp),
         content = content,
     )
 }
@@ -243,21 +253,36 @@ private fun RefinedRow(
     icon: ImageVector? = null,
     enabled: Boolean = true,
     onClick: (() -> Unit)? = null,
+    toggleableValue: Boolean = false,
+    onToggle: ((Boolean) -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val shape = LocalRefinedShape.current
     val rowModifier = modifier
         .fillMaxWidth()
         .clip(shape)
+        .semantics(mergeDescendants = true) {}
         .background(MaterialTheme.colorScheme.surfaceBright)
         .alpha(if (enabled) 1f else 0.38f)
-        .then(if (onClick != null) {
+        .then(if (onToggle != null) {
+            Modifier.toggleable(
+                value = toggleableValue,
+                enabled = enabled,
+                role = Role.Switch,
+                onValueChange = { value -> onToggle?.invoke(value) },
+            )
+        } else if (onClick != null) {
             Modifier.clickable(enabled = enabled, onClick = onClick)
         } else Modifier)
-        .padding(horizontal = 16.dp, vertical = 14.dp)
+        .padding(
+            start = SettingsDimension.itemPaddingStart,
+            end = SettingsDimension.itemPaddingEnd,
+            top = SettingsDimension.itemPaddingVertical,
+            bottom = SettingsDimension.itemPaddingVertical,
+        )
 
     Row(
-        modifier = rowModifier.heightIn(min = 64.dp),
+        modifier = rowModifier.heightIn(min = SettingsDimension.preferenceMinHeight),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
@@ -265,7 +290,7 @@ private fun RefinedRow(
                 imageVector = icon,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(SettingsDimension.itemIconSize),
             )
             Spacer(Modifier.width(16.dp))
         }
@@ -337,11 +362,12 @@ private fun RefinedSwitchRow(
         summary = summary,
         icon = icon,
         enabled = enabled,
-        onClick = { onCheckedChange(!checked) },
+        toggleableValue = checked,
+        onToggle = onCheckedChange,
         trailing = {
             Switch(
                 checked = checked,
-                onCheckedChange = onCheckedChange,
+                onCheckedChange = null,
                 enabled = enabled,
                 thumbContent = {
                     Icon(
@@ -393,17 +419,18 @@ private fun RefinedActionRow(actions: List<RefinedAction>) {
                 enabled = action.enabled,
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 48.dp),
+                    .heightIn(min = 52.dp),
                 shape = RefinedShapes.pill,
-                contentPadding = PaddingValues(horizontal = 10.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp),
             ) {
                 Icon(action.icon, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
                     action.text,
                     style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
                 )
             }
         }
@@ -420,11 +447,11 @@ private fun RefinedPrimaryAction(
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp),
+            .heightIn(min = 52.dp),
         shape = RefinedShapes.pill,
         colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
         ),
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(24.dp))
@@ -437,18 +464,18 @@ private fun RefinedPrimaryAction(
 private fun RefinedHeader(title: String, subtitle: String, icon: ImageVector) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        color = MaterialTheme.colorScheme.surfaceBright,
+        shape = RoundedCornerShape(SettingsRadius.large2),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 20.dp),
+                .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 modifier = Modifier
-                    .size(48.dp)
+                    .size(44.dp)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.primary),
                 contentAlignment = Alignment.Center,
@@ -466,6 +493,8 @@ private fun RefinedHeader(title: String, subtitle: String, icon: ImageVector) {
                     subtitle,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -495,12 +524,20 @@ private fun RefinedFooter(text: String) {
 
 @Composable
 private fun RefinedBack(onClick: () -> Unit) {
-    RefinedRow(
-        title = stringResource(R.string.refined_settings_title),
-        icon = Icons.Rounded.ArrowBack,
-        onClick = onClick,
-    )
-    Spacer(Modifier.size(8.dp))
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(onClick = onClick) {
+            Icon(
+                Icons.Rounded.ArrowBack,
+                contentDescription = stringResource(R.string.refined_settings_title),
+            )
+        }
+    }
+    Spacer(Modifier.size(4.dp))
 }
 
 @Composable
@@ -567,13 +604,13 @@ private fun RefinedHome(
                 )
             }
         }
-        RefinedFooter(stringResource(R.string.refined_settings_summary))
     }
 }
 
 @Composable
 private fun RefinedPifPage(host: RefinedSettingsDashboardFragment, onBack: () -> Unit) {
     val hasConfig = host.hasPifConfigForUi()
+    val pifFlagItems = refinedPifFlagItems(host)
     var deleteConfirmation by remember { mutableStateOf(false) }
     var resetConfirmation by remember { mutableStateOf(false) }
     RefinedScreen {
@@ -603,12 +640,6 @@ private fun RefinedPifPage(host: RefinedSettingsDashboardFragment, onBack: () ->
                     enabled = hasConfig,
                     onClick = { deleteConfirmation = true },
                 ),
-                RefinedAction(
-                    stringResource(R.string.refined_settings_reset_title),
-                    Icons.Rounded.History,
-                    enabled = hasConfig,
-                    onClick = { resetConfirmation = true },
-                ),
             ),
         )
         RefinedGroup(stringResource(R.string.refined_settings_pif_category)) {
@@ -621,8 +652,18 @@ private fun RefinedPifPage(host: RefinedSettingsDashboardFragment, onBack: () ->
                     onClick = host::showPifConfigEditorForUi,
                 )
             }
-            refinedPifFlagItems(host).forEach { item(it) }
+            pifFlagItems.take(6).forEach { item(it) }
         }
+        RefinedGroup(stringResource(R.string.refined_settings_spoofing_category)) {
+            pifFlagItems.drop(6).forEach { item(it) }
+        }
+        RefinedNavRow(
+            stringResource(R.string.refined_settings_reset_title),
+            stringResource(R.string.refined_settings_reset_summary),
+            Icons.Rounded.History,
+            enabled = hasConfig,
+            onClick = { resetConfirmation = true },
+        )
         RefinedFooter(stringResource(R.string.refined_settings_pif_fetch_summary))
     }
     if (deleteConfirmation) {
@@ -654,7 +695,6 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_build_title),
             stringResource(R.string.refined_settings_pif_build_summary),
             host.getPifFlagForUi("spoofBuild", true),
-            icon = Icons.Rounded.Build,
         ) { host.setPifFlagForUi("spoofBuild", it) }
     },
     {
@@ -697,7 +737,6 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_photos_title),
             stringResource(R.string.refined_settings_pif_photos_summary),
             host.getSecureFlagForUi("spoof_pif_photos", true),
-            icon = Icons.Rounded.Photo,
         ) { host.setSecureFlagForUi("spoof_pif_photos", it) }
     },
     {
@@ -705,7 +744,6 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_netflix_title),
             stringResource(R.string.refined_settings_pif_netflix_summary),
             host.getSecureFlagForUi("spoof_pif_netflix", false),
-            icon = Icons.Rounded.Movie,
         ) { host.setSecureFlagForUi("spoof_pif_netflix", it) }
     },
     {
@@ -713,7 +751,6 @@ private fun refinedPifFlagItems(
             stringResource(R.string.refined_settings_pif_snapchat_title),
             stringResource(R.string.refined_settings_pif_snapchat_summary),
             host.getSecureFlagForUi("spoof_pif_snapchat", false),
-            icon = Icons.Rounded.Chat,
         ) { host.setSecureFlagForUi("spoof_pif_snapchat", it) }
     },
 )
@@ -762,7 +799,7 @@ private fun RefinedTrickyStorePage(
                 ),
             ),
         )
-        RefinedGroup(stringResource(R.string.refined_settings_keybox_status_title)) {
+        RefinedGroup(stringResource(R.string.refined_settings_trickystore_category)) {
             item {
                 RefinedNavRow(
                     stringResource(R.string.refined_settings_keybox_status_title),
@@ -837,7 +874,7 @@ private fun RefinedDevelopmentPage(
             stringResource(R.string.refined_settings_developer_options_summary),
             Icons.Rounded.Build,
         )
-        RefinedGroup(stringResource(R.string.refined_settings_development_category)) {
+        RefinedGroup(stringResource(R.string.refined_settings_developer_options_title)) {
             item {
                 RefinedSwitchRow(
                     stringResource(R.string.refined_settings_hide_developer_options_title),
