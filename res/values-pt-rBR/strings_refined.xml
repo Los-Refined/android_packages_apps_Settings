@@ -101,5 +101,16 @@
     <string name="refined_settings_auto_target_title">Destinar novos apps automaticamente</string>
     <string name="refined_settings_auto_target_summary">Adicionar pacotes elegíveis recém-instalados à política de destinos do TrickyStore</string>
     <string name="refined_settings_game_props_invalid">Game Props deve ser JSON com um objeto games e valores escalares</string>
+    <string name="refined_settings_tensor_category">Falsificação de recursos Tensor</string>
+    <string name="refined_settings_tensor_title">Recursos Tensor</string>
+    <string name="refined_settings_tensor_summary">Desbloquear recursos selecionados do Pixel Tensor e de IA para os apps escolhidos</string>
+    <string name="refined_settings_tensor_enabled_title">Ativar falsificação do Tensor</string>
+    <string name="refined_settings_tensor_enabled_summary">Informar recursos de hardware Pixel Tensor somente aos apps selecionados</string>
+    <string name="refined_settings_tensor_timed_title">Sessão temporizada (1 hora)</string>
+    <string name="refined_settings_tensor_timed_summary">Desativar automaticamente a falsificação do Tensor após uma hora</string>
+    <string name="refined_settings_tensor_targets_title">Aplicativos de destino</string>
+    <string name="refined_settings_tensor_targets_none">Nenhum aplicativo selecionado</string>
+    <string name="refined_settings_tensor_targets_count">%1$d aplicativos selecionados</string>
+    <string name="refined_settings_tensor_target_invalid">Digite nomes de pacotes válidos separados por vírgulas ou linhas novas</string>
     <string name="refined_settings_patch_invalid">A configuração de patch do TrickyStore é inválida</string>
 </resources>
